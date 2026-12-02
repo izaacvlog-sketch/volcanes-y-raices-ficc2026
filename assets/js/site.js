@@ -238,18 +238,31 @@
   (function(){
     const countEl = document.getElementById('ficcCount');
     if(countEl){
-      // festival runs Dec 18–22, 2026 (Mexico City time)
-      const start = new Date('2026-12-18T00:00:00-06:00');
+      // cuenta regresiva a la inauguración: viernes 18 de diciembre de 2026, 10:00 h (Chiapas, UTC-6)
+      const start = new Date('2026-12-18T10:00:00-06:00');
       const end = new Date('2026-12-23T00:00:00-06:00');
-      const now = new Date();
-      if(now < start){
-        const days = Math.ceil((start - now) / 86400000);
-        countEl.innerHTML = `<strong>${days}</strong><span>${days === 1 ? 'día' : 'días'} para el festival</span>`;
-      } else if(now < end){
-        countEl.innerHTML = '<strong>¡Hoy!</strong><span>El festival está en curso en el Parque Central</span>';
-      } else {
-        countEl.innerHTML = '<span>Gracias por acompañarnos en la edición 2026</span>';
-      }
+      const two = (n) => String(n).padStart(2,'0');
+      let timer = null;
+      const draw = () => {
+        const now = new Date();
+        if(now < start){
+          let t = Math.floor((start - now) / 1000);
+          const d = Math.floor(t / 86400); t -= d * 86400;
+          const h = Math.floor(t / 3600); t -= h * 3600;
+          const m = Math.floor(t / 60); const sec = t - m * 60;
+          const u = (n,l) => `<div class="cd-u"><b>${n}</b><span>${l}</span></div>`;
+          countEl.innerHTML = `<p class="cd-lbl">Faltan para la inauguración · viernes 18 de diciembre, 10:00 h</p>`
+            + `<div class="cd-row">${u(d, d === 1 ? 'día' : 'días')}${u(two(h), h === 1 ? 'hora' : 'horas')}${u(two(m),'min')}${u(two(sec),'seg')}</div>`;
+        } else if(now < end){
+          countEl.innerHTML = '<p class="cd-lbl">¡El festival está en curso!</p><p class="cd-now">Te esperamos en el Parque Central de Cacahoatán</p>';
+          clearInterval(timer);
+        } else {
+          countEl.innerHTML = '<p class="cd-now">Gracias por acompañarnos en la edición 2026</p>';
+          clearInterval(timer);
+        }
+      };
+      draw();
+      timer = setInterval(draw, 1000);
     }
 
     const form = document.getElementById('ficcForm');
