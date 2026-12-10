@@ -1032,8 +1032,8 @@
       .em-rsvp h3{margin:0 0 6px;font-weight:800;font-size:1.6rem;color:#fff}
       .em-rsvp p{margin:0;font-size:1.02rem;line-height:1.45;color:rgba(240,232,217,.82)}
       .em-count{display:flex;align-items:baseline;gap:10px;margin-top:12px}
-      .em-count b{font-weight:800;font-size:2.6rem;line-height:1;color:#E3B45C;font-variant-numeric:lining-nums tabular-nums}
-      .em-count span{font-weight:600;font-size:1rem;color:#F0E8D9}
+      .em-count b{font-weight:800;font-size:3.2rem;line-height:1;color:#E3B45C;font-variant-numeric:lining-nums tabular-nums}
+      .em-count span{font-weight:700;font-size:1.08rem;color:#F0E8D9}
       .em-form{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
       .em-qty{display:flex;align-items:center;border-radius:999px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.2)}
       .em-qty button{width:48px;height:52px;border:0;background:none;color:#fff;font-size:1.5rem;font-weight:700;cursor:pointer}
@@ -1116,7 +1116,7 @@
       <div>
         <h3>¿Vienes al Encuentro?</h3>
         <p>Confirma tu asistencia y recibe tu número de asistente.</p>
-        <div class="em-count" id="emCount" hidden><b id="emTotal">0</b><span>personas ya confirmaron</span></div>
+        <div class="em-count" id="emCount"><b id="emTotal">0</b><span>personas han confirmado · ¡sé de los primeros!</span></div>
       </div>
       <div>
         <div class="em-form">
@@ -1138,12 +1138,12 @@
       var n=1, pers=document.getElementById('emPers'), btn=document.getElementById('emBtn'), err=document.getElementById('emErr');
       function fmt(x){ return Number(x).toLocaleString('es-MX'); }
       function pintaN(){ pers.innerHTML=n+'<small>'+(n===1?'persona':'personas')+'</small>'; }
-      function total(t){ if(!t) return; document.getElementById('emCount').hidden=false; document.getElementById('emTotal').textContent=fmt(t); document.querySelector('#emCount span').textContent=t===1?'persona ya confirmó':'personas ya confirmaron'; }
+      function total(t){ t=parseInt(t,10)||0; document.getElementById('emTotal').textContent=fmt(t); document.querySelector('#emCount span').textContent=t===0?'personas han confirmado · ¡sé de los primeros!':(t===1?'persona ya confirmó su asistencia':'personas ya confirmaron su asistencia'); }
       function listo(num,p){ box.classList.add('is-done'); document.getElementById('emNum').textContent=num?('#'+fmt(num)):'✓'; document.getElementById('emOkTxt').textContent=(p>1?'Confirmaste '+p+' personas. ':'')+'¡Te esperamos el 21 y 22 de diciembre!'; }
       document.getElementById('emMenos').onclick=function(){ if(n>1){n--;pintaN();} };
       document.getElementById('emMas').onclick=function(){ if(n<20){n++;pintaN();} };
       try{ var g=JSON.parse(localStorage.getItem(KEY)||'null'); if(g) listo(g.numero,g.personas); }catch(e){}
-      fetch(API,{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){ if(d&&d.porTipo) total(d.porTipo[TIPO]); }).catch(function(){});
+      fetch(API,{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){ if(d) total((d.porTipo||{})[TIPO]); }).catch(function(){});
       btn.onclick=function(){
         btn.disabled=true; btn.textContent='Registrando…'; err.hidden=true;
         fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tipo:TIPO,personas:n})})
