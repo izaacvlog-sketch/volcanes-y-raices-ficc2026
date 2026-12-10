@@ -76,19 +76,19 @@
 
 <nav class="subnav subnav--ficc" aria-label="Secciones de esta página">
   <div class="subnav-scroll">
-    <a href="#festival">Festival</a>
-    <a href="#mapa-360">Mapa 360</a>
-    <a href="#grano-de-oro" class="sub-gdo">Grano de Oro</a>
-    <a href="#ajedrez">Ajedrez</a>
-    <a href="#barismo">Barismo</a>
-    <a href="#convocatoria">Convocatoria y bases</a>
-    <a href="#convocatorias">Convocatorias</a>
-    <a href="#conferencias">Conferencias</a>
-    <a href="#encuentro-marimbistico">Marimbistas</a>
-    <a href="#programa">Programa</a>
-    <a href="#actividades">Actividades</a>
-    <a href="#participantes">Participantes y registro</a>
-    <a href="#noticias">Noticias</a>
+    <a href="#festival" style="--i:0"><span>Festival</span></a>
+    <a href="#mapa-360" style="--i:1"><span>Mapa 360</span></a>
+    <a href="#grano-de-oro" class="sub-gdo" style="--i:2"><span>Grano de Oro</span></a>
+    <a href="#ajedrez" style="--i:3"><span>Ajedrez</span></a>
+    <a href="#barismo" style="--i:4"><span>Barismo</span></a>
+    <a href="#convocatoria" style="--i:5"><span>Convocatoria y bases</span></a>
+    <a href="#convocatorias" style="--i:6"><span>Convocatorias</span></a>
+    <a href="#conferencias" style="--i:7"><span>Conferencias</span></a>
+    <a href="#encuentro-marimbistico" style="--i:8"><span>Marimbistas</span></a>
+    <a href="#programa" style="--i:9"><span>Programa</span></a>
+    <a href="#actividades" style="--i:10"><span>Actividades</span></a>
+    <a href="#participantes" style="--i:11"><span>Participantes y registro</span></a>
+    <a href="#noticias" style="--i:12"><span>Noticias</span></a>
   </div>
 </nav>
 
@@ -1838,6 +1838,40 @@ document.addEventListener('click',function(e){
 .page-ficc .subnav--ficc a:hover{color:#F6EEE2 !important;border-color:rgba(227,180,92,.55) !important;background:rgba(227,180,92,.1) !important}
 .page-ficc .subnav--ficc a.active,.page-ficc .subnav--ficc a.sub-gdo.active{background:#E3B45C !important;color:#1E120A !important;border-color:#E3B45C !important;box-shadow:none !important}
 @media (max-width:640px){.page-ficc .subnav--ficc .subnav-scroll{padding:8px 14px;gap:6px}.page-ficc .subnav--ficc a{font-size:.78rem !important;padding:7px 12px !important}}
+</style>
+<style id="ficc-subnav-vertical">
+/* Menú de secciones vertical en pantallas grandes: puntos que se abren con animación */
+@keyframes subIn{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+@media (min-width:1100px){
+  .page-ficc .subnav--ficc{position:fixed !important;left:14px;top:50%;bottom:auto;right:auto;transform:translateY(-50%);z-index:45;width:auto;
+    background:transparent !important;border:0 !important;box-shadow:none !important;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .page-ficc .subnav--ficc::before,.page-ficc .subnav--ficc::after{display:none}
+  .page-ficc .subnav--ficc .subnav-scroll{position:relative;flex-direction:column;align-items:flex-start;justify-content:flex-start;overflow:visible;gap:2px;
+    padding:14px 10px !important;border-radius:22px;border:1px solid transparent;
+    transition:background-color .35s ease,border-color .35s ease,box-shadow .35s ease}
+  .page-ficc .subnav--ficc .subnav-scroll::before{content:"";position:absolute;left:28px;top:26px;bottom:26px;width:1px;background:linear-gradient(rgba(227,180,92,0),rgba(227,180,92,.45),rgba(227,180,92,0))}
+  .page-ficc .subnav--ficc:hover .subnav-scroll,.page-ficc .subnav--ficc:focus-within .subnav-scroll{background:rgba(26,16,10,.94);border-color:rgba(227,180,92,.3);
+    box-shadow:0 24px 60px rgba(0,0,0,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  .page-ficc .subnav--ficc a{position:relative;display:flex;align-items:center;gap:0;padding:7px 12px 7px 13px !important;border:0 !important;background:transparent !important;
+    color:rgba(246,238,226,.78) !important;font-size:.86rem !important;animation:subIn .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*45ms + .2s)}
+  .page-ficc .subnav--ficc a::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:#5A4535;box-shadow:0 0 0 3px #1A100A;
+    transition:transform .35s cubic-bezier(.2,.8,.2,1),background-color .3s ease,box-shadow .3s ease}
+  .page-ficc .subnav--ficc a:hover::before{background:#E3B45C;transform:scale(1.25)}
+  .page-ficc .subnav--ficc a.active::before{background:#E3B45C;transform:scale(1.45);box-shadow:0 0 0 3px #1A100A,0 0 0 7px rgba(227,180,92,.28)}
+  .page-ficc .subnav--ficc a span{display:block;max-width:0;opacity:0;overflow:hidden;white-space:nowrap;transform:translateX(-8px);margin-left:0;
+    transition:max-width .4s cubic-bezier(.2,.8,.2,1),opacity .25s ease,transform .4s cubic-bezier(.2,.8,.2,1),margin-left .4s ease;transition-delay:0s}
+  .page-ficc .subnav--ficc:hover a span,.page-ficc .subnav--ficc:focus-within a span{max-width:230px;opacity:1;transform:none;margin-left:14px;transition-delay:calc(var(--i)*22ms)}
+  .page-ficc .subnav--ficc a:hover span{color:#F6EEE2}
+  .page-ficc .subnav--ficc a.active,.page-ficc .subnav--ficc a.active:hover{background:transparent !important;color:#E3B45C !important;font-weight:800 !important}
+  .page-ficc .subnav--ficc:hover a.active span{color:#E3B45C}
+}
+/* en pantallas muy anchas, el nombre de la sección actual se ve siempre */
+@media (min-width:1440px){
+  .page-ficc .subnav--ficc a.active span{max-width:230px;opacity:1;transform:none;margin-left:14px;padding:5px 12px;border-radius:999px;background:rgba(26,16,10,.88);border:1px solid rgba(227,180,92,.35)}
+  .page-ficc .subnav--ficc:hover a.active span{padding:0;background:none;border-color:transparent}
+}
+@media (min-width:1100px){.page-ficc [id]{scroll-margin-top:78px}}
+@media (prefers-reduced-motion:reduce){.page-ficc .subnav--ficc a,.page-ficc .subnav--ficc a span,.page-ficc .subnav--ficc a::before{animation:none !important;transition:none !important}}
 </style>
 <style id="ficc-hero">
 /* Portada editorial (sin pastillas ni emojis) */
