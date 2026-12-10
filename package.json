@@ -5,6 +5,6 @@
   "type": "module",
   "description": "Landing page de Revista Volcanes y Raíces con flipbook y panel de administrador",
   "dependencies": {
-    "@vercel/blob": "^2.8.0"
+    "@vercel/blob": "^2.9.0"
   }
 }

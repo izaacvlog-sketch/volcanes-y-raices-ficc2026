@@ -1,4 +1,5 @@
 import { put, list } from '@vercel/blob';
+import { blobReady, BLOB_ACCESS } from '../lib/auth.js';
 
 // Contador de registros del FICC 2026.
 //   POST /api/registros {tipo, personas} -> suma un registro (no guarda datos personales)
@@ -21,7 +22,7 @@ const TIPOS = {
 const NOMBRES = Object.fromEntries(Object.entries(TIPOS).map(([k, v]) => [v, k]));
 
 export default async function handler(req, res) {
-  if (!process.env.BLOB_READ_WRITE_TOKEN) {
+  if (!blobReady()) {
     res.setHeader('Cache-Control', 'no-store');
     return res.status(503).json({ error: 'Almacenamiento no configurado' });
   }
@@ -70,7 +71,7 @@ export default async function handler(req, res) {
 
   try {
     const name = `${PREFIX}${slug}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}-p${personas}.txt`;
-    await put(name, '1', { access: 'public', contentType: 'text/plain', addRandomSuffix: false });
+    await put(name, '1', { access: BLOB_ACCESS, contentType: 'text/plain', addRandomSuffix: false });
     // número de asistencia: posición de este registro entre los de su tipo
     let numero = null, total = 0;
     try {

@@ -1,6 +1,6 @@
-import { put, head } from '@vercel/blob';
+import { put, get } from '@vercel/blob';
 import { createHash } from 'node:crypto';
-import { passwordOk, sleep } from '../lib/auth.js';
+import { passwordOk, sleep, blobReady, BLOB_ACCESS } from '../lib/auth.js';
 
 // Mapa 360 del FICC editable desde la propia página.
 //   GET  /api/mapa360                      -> último estado guardado (o 404: la página usa el que trae incluido)
@@ -27,12 +27,26 @@ export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
 
   if (req.method === 'GET') {
-    if (!process.env.BLOB_READ_WRITE_TOKEN) return res.status(404).json({ error: 'Almacenamiento no configurado' });
+    if (!blobReady()) return res.status(404).json({ error: 'Almacenamiento no configurado' });
+    const img = String((req.query || {}).img || '');
+    if (img) {
+      // imágenes del mapa guardadas en el almacenamiento
+      if (!/^img-[a-f0-9]{24}\.(jpg|png|webp)$/.test(img)) return res.status(400).json({ error: 'Imagen inválida' });
+      try {
+        const r = await get(`mapa360/${img}`, { access: BLOB_ACCESS });
+        if (!r) return res.status(404).json({ error: 'No encontrada' });
+        const buf = Buffer.from(await new Response(r.stream).arrayBuffer());
+        res.setHeader('Content-Type', r.blob.contentType || 'image/jpeg');
+        res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+        return res.status(200).send(buf);
+      } catch {
+        return res.status(404).json({ error: 'No encontrada' });
+      }
+    }
     try {
-      const b = await head(STATE_PATH);
-      const r = await fetch(`${b.url}?v=${new Date(b.uploadedAt).getTime()}`, { cache: 'no-store' });
-      if (!r.ok) throw new Error('read');
-      return res.status(200).json(await r.json());
+      const r = await get(STATE_PATH, { access: BLOB_ACCESS, useCache: false });
+      if (!r) throw new Error('none');
+      return res.status(200).json(JSON.parse(await new Response(r.stream).text()));
     } catch {
       return res.status(404).json({ error: 'Todavía no se ha guardado el mapa desde la página' });
     }
@@ -42,7 +56,7 @@ export default async function handler(req, res) {
     res.setHeader('Allow', 'GET, POST');
     return res.status(405).json({ error: 'Método no permitido' });
   }
-  if (!process.env.BLOB_READ_WRITE_TOKEN) {
+  if (!blobReady()) {
     return res.status(503).json({ error: 'Falta conectar el almacenamiento Blob en Vercel.' });
   }
   if (!passwordOk(String(req.headers['x-admin-password'] || ''))) {
@@ -60,11 +74,11 @@ export default async function handler(req, res) {
       const ext = IMG_TYPES[type];
       if (!ext || !raw.length) return res.status(400).json({ error: 'Solo imágenes JPG, PNG o WEBP' });
       const name = createHash('sha256').update(raw).digest('hex').slice(0, 24);
-      const b = await put(`mapa360/img-${name}.${ext}`, raw, {
-        access: 'public', contentType: type, addRandomSuffix: false, allowOverwrite: true,
+      await put(`mapa360/img-${name}.${ext}`, raw, {
+        access: BLOB_ACCESS, contentType: type, addRandomSuffix: false, allowOverwrite: true,
         cacheControlMaxAge: 31536000, // el nombre cambia si la imagen cambia
       });
-      return res.status(200).json({ url: b.url });
+      return res.status(200).json({ url: `/api/mapa360?img=img-${name}.${ext}` });
     }
 
     let st;
@@ -72,7 +86,7 @@ export default async function handler(req, res) {
     if (!st || !Array.isArray(st.views) || !st.views.length) return res.status(400).json({ error: 'Datos del mapa inválidos' });
     if (/"data:image\//.test(raw.toString('utf8'))) return res.status(400).json({ error: 'Las imágenes deben subirse aparte' });
     await put(STATE_PATH, JSON.stringify(st), {
-      access: 'public', contentType: 'application/json', addRandomSuffix: false, allowOverwrite: true,
+      access: BLOB_ACCESS, contentType: 'application/json', addRandomSuffix: false, allowOverwrite: true,
       cacheControlMaxAge: 60,
     });
     return res.status(200).json({ ok: true, savedAt: new Date().toISOString() });

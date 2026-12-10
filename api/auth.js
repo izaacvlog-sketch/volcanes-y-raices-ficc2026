@@ -1,4 +1,4 @@
-import { passwordOk, sleep, readJsonBody } from '../lib/auth.js';
+import { passwordOk, sleep, readJsonBody, blobReady } from '../lib/auth.js';
 
 // POST /api/auth  { password }  ->  200 if the admin password is right.
 export default async function handler(req, res) {
@@ -19,6 +19,6 @@ export default async function handler(req, res) {
   }
   return res.status(200).json({
     ok: true,
-    storageReady: Boolean(process.env.BLOB_READ_WRITE_TOKEN),
+    storageReady: blobReady(),
   });
 }
