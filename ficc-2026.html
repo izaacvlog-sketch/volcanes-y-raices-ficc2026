@@ -1028,7 +1028,7 @@
       .em-list li.is-gala p{font-weight:800;color:#fff}
       .em-list li.is-gala time{color:#F2C46E}
       .em-note{margin:24px 0 0;font-size:.95rem;color:rgba(240,232,217,.7)}
-      .em-rsvp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 36px;align-items:center;margin-top:26px;padding:26px 30px;border-radius:22px;background:linear-gradient(135deg,rgba(192,38,27,.32),rgba(192,38,27,.1));border:1px solid rgba(227,180,92,.45)}
+      .em-rsvp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 36px;align-items:center;margin-top:28px;scroll-margin-top:150px;padding:26px 30px;border-radius:22px;background:linear-gradient(135deg,rgba(192,38,27,.32),rgba(192,38,27,.1));border:1px solid rgba(227,180,92,.45)}
       .em-rsvp h3{margin:0 0 6px;font-weight:800;font-size:1.6rem;color:#fff}
       .em-rsvp p{margin:0;font-size:1.02rem;line-height:1.45;color:rgba(240,232,217,.82)}
       .em-count{display:flex;align-items:baseline;gap:10px;margin-top:12px}
@@ -1070,47 +1070,10 @@
           <div class="em-artist"><span>México</span><b>Eduardo Franco</b></div>
           <div class="em-artist"><span>Estados Unidos</span><b>Scotty Horey</b></div>
         </div>
-        <a class="em-btn" href="#emRsvp" style="margin-top:22px;text-decoration:none">Confirmar asistencia <span aria-hidden="true">↓</span></a>
       </div>
       <a class="em-poster" href="/assets/ficc/encuentro-marimbistico.jpg" data-lightbox data-caption="2.º Encuentro Internacional de Marimbistas de la Frontera Sur · 21 y 22 de diciembre" data-reveal>
         <img src="/assets/ficc/encuentro-marimbistico.jpg" width="1035" height="1600" loading="lazy" alt="Cartel del 2.º Encuentro Internacional de Marimbistas de la Frontera Sur, Cacahoatán, Chiapas: 21 y 22 de diciembre de 2026, clases magistrales 9:30 h y conciertos de gala 17:00 h en la Sala de Presidentes del H. Ayuntamiento. Con Scotty Horey (EE. UU.), Blanca Delgado (Guatemala), Eduardo Franco (México) y Natalia Escobar (Colombia).">
       </a>
-    </div>
-    <div class="em-days">
-      <article class="em-day" data-reveal>
-        <div class="em-dh"><div class="em-dn"><small>LUN</small><b>21</b></div><h3>Inauguración del Encuentro</h3></div>
-        <p class="em-sub">Mañana · clases magistrales</p>
-        <ol class="em-list">
-          <li><time>9:30 a.m.</time><p>Marimba tradicional, solista y su interpretación contemporánea<small>Clase magistral · Eduardo Franco (México)</small></p></li>
-          <li><time>10:10 a.m.</time><p>Conversatorio «Coena Rudimentalis»<small>Natalia Escobar (Colombia), percusionista</small></p></li>
-          <li><time>10:50 a.m.</time><p>«De la raíz al escenario; solos guatemaltecos»<small>Clase magistral · Blanca Delgado (Guatemala)</small></p></li>
-        </ol>
-        <p class="em-sub">Tarde · conciertos</p>
-        <ol class="em-list">
-          <li><time>5:00 p.m.</time><p>Marimba Municipal de Cacahoatán</p></li>
-          <li><time>5:30 p.m.</time><p>Inauguración del 2.º Encuentro</p></li>
-          <li><time>5:50 p.m.</time><p>Marimba Esc. Prim. 20 de Noviembre<small>Tapachula, Chiapas</small></p></li>
-          <li class="is-gala"><time>6:20 p.m.</time><p>Concierto de gala: Natalia Escobar<small>Colombia</small></p></li>
-          <li class="is-gala"><time>7:10 p.m.</time><p>Concierto de gala: Blanca Delgado<small>Guatemala</small></p></li>
-        </ol>
-      </article>
-      <article class="em-day" data-reveal>
-        <div class="em-dh"><div class="em-dn"><small>MAR</small><b>22</b></div><h3>Clausura del Encuentro</h3></div>
-        <p class="em-sub">Mañana · clases magistrales</p>
-        <ol class="em-list">
-          <li><time>9:30 a.m.</time><p>Taller: La percusión corporal con ritmos colombianos<small>Natalia Escobar (Colombia)</small></p></li>
-          <li><time>10:10 a.m.</time><p>Conversatorio: Construcción de la marimba chiapaneca<small>Eduardo Franco (México)</small></p></li>
-          <li><time>10:50 a.m.</time><p>Clase magistral: La percusión y tu salud, bienestar y consciencia<small>Scotty Horey (EE. UU.)</small></p></li>
-        </ol>
-        <p class="em-sub">Tarde · conciertos</p>
-        <ol class="em-list">
-          <li><time>5:00 p.m.</time><p>Marimba Infantil C. Cultura Tuxtla Chico<small>Chiapas, México</small></p></li>
-          <li><time>5:30 p.m.</time><p>Clausura del Encuentro</p></li>
-          <li><time>5:50 p.m.</time><p>Marimba Juvenil de Mazatán<small>Chiapas, México</small></p></li>
-          <li class="is-gala"><time>6:20 p.m.</time><p>Concierto de gala: Eduardo Franco<small>México</small></p></li>
-          <li class="is-gala"><time>7:00 p.m.</time><p>Concierto de gala: Scotty Horey<small>Estados Unidos · cierre</small></p></li>
-        </ol>
-      </article>
     </div>
     <div class="em-rsvp" id="emRsvp" data-reveal>
       <div>
@@ -1153,6 +1116,42 @@
       };
     })();
     </script>
+    <div class="em-days">
+      <article class="em-day" data-reveal>
+        <div class="em-dh"><div class="em-dn"><small>LUN</small><b>21</b></div><h3>Inauguración del Encuentro</h3></div>
+        <p class="em-sub">Mañana · clases magistrales</p>
+        <ol class="em-list">
+          <li><time>9:30 a.m.</time><p>Marimba tradicional, solista y su interpretación contemporánea<small>Clase magistral · Eduardo Franco (México)</small></p></li>
+          <li><time>10:10 a.m.</time><p>Conversatorio «Coena Rudimentalis»<small>Natalia Escobar (Colombia), percusionista</small></p></li>
+          <li><time>10:50 a.m.</time><p>«De la raíz al escenario; solos guatemaltecos»<small>Clase magistral · Blanca Delgado (Guatemala)</small></p></li>
+        </ol>
+        <p class="em-sub">Tarde · conciertos</p>
+        <ol class="em-list">
+          <li><time>5:00 p.m.</time><p>Marimba Municipal de Cacahoatán</p></li>
+          <li><time>5:30 p.m.</time><p>Inauguración del 2.º Encuentro</p></li>
+          <li><time>5:50 p.m.</time><p>Marimba Esc. Prim. 20 de Noviembre<small>Tapachula, Chiapas</small></p></li>
+          <li class="is-gala"><time>6:20 p.m.</time><p>Concierto de gala: Natalia Escobar<small>Colombia</small></p></li>
+          <li class="is-gala"><time>7:10 p.m.</time><p>Concierto de gala: Blanca Delgado<small>Guatemala</small></p></li>
+        </ol>
+      </article>
+      <article class="em-day" data-reveal>
+        <div class="em-dh"><div class="em-dn"><small>MAR</small><b>22</b></div><h3>Clausura del Encuentro</h3></div>
+        <p class="em-sub">Mañana · clases magistrales</p>
+        <ol class="em-list">
+          <li><time>9:30 a.m.</time><p>Taller: La percusión corporal con ritmos colombianos<small>Natalia Escobar (Colombia)</small></p></li>
+          <li><time>10:10 a.m.</time><p>Conversatorio: Construcción de la marimba chiapaneca<small>Eduardo Franco (México)</small></p></li>
+          <li><time>10:50 a.m.</time><p>Clase magistral: La percusión y tu salud, bienestar y consciencia<small>Scotty Horey (EE. UU.)</small></p></li>
+        </ol>
+        <p class="em-sub">Tarde · conciertos</p>
+        <ol class="em-list">
+          <li><time>5:00 p.m.</time><p>Marimba Infantil C. Cultura Tuxtla Chico<small>Chiapas, México</small></p></li>
+          <li><time>5:30 p.m.</time><p>Clausura del Encuentro</p></li>
+          <li><time>5:50 p.m.</time><p>Marimba Juvenil de Mazatán<small>Chiapas, México</small></p></li>
+          <li class="is-gala"><time>6:20 p.m.</time><p>Concierto de gala: Eduardo Franco<small>México</small></p></li>
+          <li class="is-gala"><time>7:00 p.m.</time><p>Concierto de gala: Scotty Horey<small>Estados Unidos · cierre</small></p></li>
+        </ol>
+      </article>
+    </div>
     <p class="em-note">Todas las actividades del Encuentro son en el Salón de los Presidentes.</p>
     </div>
   </section>
