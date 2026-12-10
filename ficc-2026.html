@@ -1028,6 +1028,28 @@
       .em-list li.is-gala p{font-weight:800;color:#fff}
       .em-list li.is-gala time{color:#F2C46E}
       .em-note{margin:24px 0 0;font-size:.95rem;color:rgba(240,232,217,.7)}
+      .em-rsvp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 36px;align-items:center;margin-top:26px;padding:26px 30px;border-radius:22px;background:linear-gradient(135deg,rgba(192,38,27,.32),rgba(192,38,27,.1));border:1px solid rgba(227,180,92,.45)}
+      .em-rsvp h3{margin:0 0 6px;font-weight:800;font-size:1.6rem;color:#fff}
+      .em-rsvp p{margin:0;font-size:1.02rem;line-height:1.45;color:rgba(240,232,217,.82)}
+      .em-count{display:flex;align-items:baseline;gap:10px;margin-top:12px}
+      .em-count b{font-weight:800;font-size:2.6rem;line-height:1;color:#E3B45C;font-variant-numeric:lining-nums tabular-nums}
+      .em-count span{font-weight:600;font-size:1rem;color:#F0E8D9}
+      .em-form{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+      .em-qty{display:flex;align-items:center;border-radius:999px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.2)}
+      .em-qty button{width:48px;height:52px;border:0;background:none;color:#fff;font-size:1.5rem;font-weight:700;cursor:pointer}
+      .em-qty output{min-width:64px;text-align:center;font-weight:800;font-size:1.15rem;color:#fff}
+      .em-qty output small{display:block;font-size:.68rem;font-weight:600;letter-spacing:.08em;color:rgba(240,232,217,.7)}
+      .em-btn{display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border:0;border-radius:999px;cursor:pointer;font-weight:800;font-size:1.08rem;color:#21150F;background:#E3B45C;box-shadow:0 10px 26px rgba(227,180,92,.3);transition:transform .2s ease,background .2s ease}
+      .em-btn:hover{transform:translateY(-2px);background:#F0C877}
+      .em-btn:disabled{opacity:.6;cursor:wait;transform:none}
+      .em-btn:focus-visible,.em-qty button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+      .em-ok{display:none;text-align:center;padding:6px 10px}
+      .em-ok small{display:block;font-weight:800;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:#E3B45C}
+      .em-ok b{display:block;font-weight:800;font-size:3rem;line-height:1.05;color:#fff;font-variant-numeric:lining-nums}
+      .em-ok span{display:block;font-size:.95rem;color:rgba(240,232,217,.8)}
+      .em-rsvp.is-done .em-form{display:none}.em-rsvp.is-done .em-ok{display:block}
+      .em-err{grid-column:1/-1;margin:0;font-weight:600;color:#FFB4A8}
+      @media (max-width:760px){.em-rsvp{grid-template-columns:1fr;padding:22px 20px}.em-form{justify-content:flex-start}}
       @media (max-width:860px){.em-hero{grid-template-columns:1fr}.em-poster{max-width:440px}.em-days{grid-template-columns:1fr}}
       @media (max-width:480px){.em-artists{grid-template-columns:1fr}.em-day{padding:20px 18px 10px}.em-list li{grid-template-columns:78px 1fr;gap:10px}.em-list time{font-size:.95rem;white-space:nowrap}}
     </style>
@@ -1048,6 +1070,7 @@
           <div class="em-artist"><span>México</span><b>Eduardo Franco</b></div>
           <div class="em-artist"><span>Estados Unidos</span><b>Scotty Horey</b></div>
         </div>
+        <a class="em-btn" href="#emRsvp" style="margin-top:22px;text-decoration:none">Confirmar asistencia <span aria-hidden="true">↓</span></a>
       </div>
       <a class="em-poster" href="/assets/ficc/encuentro-marimbistico.jpg" data-lightbox data-caption="2.º Encuentro Internacional de Marimbistas de la Frontera Sur · 21 y 22 de diciembre" data-reveal>
         <img src="/assets/ficc/encuentro-marimbistico.jpg" width="1035" height="1600" loading="lazy" alt="Cartel del 2.º Encuentro Internacional de Marimbistas de la Frontera Sur, Cacahoatán, Chiapas: 21 y 22 de diciembre de 2026, clases magistrales 9:30 h y conciertos de gala 17:00 h en la Sala de Presidentes del H. Ayuntamiento. Con Scotty Horey (EE. UU.), Blanca Delgado (Guatemala), Eduardo Franco (México) y Natalia Escobar (Colombia).">
@@ -1089,6 +1112,47 @@
         </ol>
       </article>
     </div>
+    <div class="em-rsvp" id="emRsvp" data-reveal>
+      <div>
+        <h3>¿Vienes al Encuentro?</h3>
+        <p>Confirma tu asistencia y recibe tu número de asistente.</p>
+        <div class="em-count" id="emCount" hidden><b id="emTotal">0</b><span>personas ya confirmaron</span></div>
+      </div>
+      <div>
+        <div class="em-form">
+          <div class="em-qty" role="group" aria-label="Número de personas">
+            <button type="button" id="emMenos" aria-label="Una persona menos">−</button>
+            <output id="emPers" aria-live="polite">1<small>persona</small></output>
+            <button type="button" id="emMas" aria-label="Una persona más">+</button>
+          </div>
+          <button type="button" class="em-btn" id="emBtn">Confirmar asistencia</button>
+        </div>
+        <div class="em-ok" aria-live="polite"><small>Tu número de asistente</small><b id="emNum">#—</b><span id="emOkTxt">¡Te esperamos el 21 y 22 de diciembre!</span></div>
+      </div>
+      <p class="em-err" id="emErr" hidden></p>
+    </div>
+    <script>
+    (function(){
+      var TIPO='Encuentro Marimbístico', KEY='ficc-em-asistencia', API='/api/registros';
+      var box=document.getElementById('emRsvp'); if(!box) return;
+      var n=1, pers=document.getElementById('emPers'), btn=document.getElementById('emBtn'), err=document.getElementById('emErr');
+      function fmt(x){ return Number(x).toLocaleString('es-MX'); }
+      function pintaN(){ pers.innerHTML=n+'<small>'+(n===1?'persona':'personas')+'</small>'; }
+      function total(t){ if(!t) return; document.getElementById('emCount').hidden=false; document.getElementById('emTotal').textContent=fmt(t); document.querySelector('#emCount span').textContent=t===1?'persona ya confirmó':'personas ya confirmaron'; }
+      function listo(num,p){ box.classList.add('is-done'); document.getElementById('emNum').textContent=num?('#'+fmt(num)):'✓'; document.getElementById('emOkTxt').textContent=(p>1?'Confirmaste '+p+' personas. ':'')+'¡Te esperamos el 21 y 22 de diciembre!'; }
+      document.getElementById('emMenos').onclick=function(){ if(n>1){n--;pintaN();} };
+      document.getElementById('emMas').onclick=function(){ if(n<20){n++;pintaN();} };
+      try{ var g=JSON.parse(localStorage.getItem(KEY)||'null'); if(g) listo(g.numero,g.personas); }catch(e){}
+      fetch(API,{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){ if(d&&d.porTipo) total(d.porTipo[TIPO]); }).catch(function(){});
+      btn.onclick=function(){
+        btn.disabled=true; btn.textContent='Registrando…'; err.hidden=true;
+        fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tipo:TIPO,personas:n})})
+          .then(function(r){ return r.json().catch(function(){return {};}).then(function(d){ if(!r.ok) throw new Error(d.error||'error'); return d; }); })
+          .then(function(d){ try{ localStorage.setItem(KEY,JSON.stringify({numero:d.numero,personas:n})); }catch(e){} listo(d.numero,n); if(d.total) total(d.total); })
+          .catch(function(){ err.textContent='No se pudo registrar en este momento. Intenta de nuevo en unos minutos.'; err.hidden=false; btn.disabled=false; btn.textContent='Confirmar asistencia'; });
+      };
+    })();
+    </script>
     <p class="em-note">Todas las actividades del Encuentro son en el Salón de los Presidentes.</p>
     </div>
   </section>

@@ -16,6 +16,7 @@ const TIPOS = {
   'Medio de comunicación': 'medio',
   'Patrocinador': 'patrocinador',
   'Torneo de Ajedrez': 'ajedrez',
+  'Encuentro Marimbístico': 'marimba',
 };
 const NOMBRES = Object.fromEntries(Object.entries(TIPOS).map(([k, v]) => [v, k]));
 
@@ -70,7 +71,24 @@ export default async function handler(req, res) {
   try {
     const name = `${PREFIX}${slug}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}-p${personas}.txt`;
     await put(name, '1', { access: 'public', contentType: 'text/plain', addRandomSuffix: false });
-    return res.status(200).json({ ok: true });
+    // número de asistencia: posición de este registro entre los de su tipo
+    let numero = null, total = 0;
+    try {
+      const keys = []; let cursor;
+      do {
+        const r = await list({ prefix: `${PREFIX}${slug}/`, cursor, limit: 1000 });
+        for (const b of r.blobs) {
+          keys.push(b.pathname);
+          const m = b.pathname.match(/-p(\d+)\.txt$/);
+          total += m ? Math.max(1, Math.min(200, parseInt(m[1], 10) || 1)) : 1;
+        }
+        cursor = r.hasMore ? r.cursor : undefined;
+      } while (cursor);
+      if (!keys.includes(name)) { keys.push(name); total += personas; }
+      keys.sort();
+      numero = keys.indexOf(name) + 1;
+    } catch { /* el registro ya quedó guardado aunque no se pueda numerar */ }
+    return res.status(200).json({ ok: true, numero, total });
   } catch {
     return res.status(500).json({ error: 'No se pudo registrar' });
   }
