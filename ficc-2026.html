@@ -1045,7 +1045,7 @@
       .em-btn:focus-visible,.em-qty button:focus-visible{outline:2px solid #fff;outline-offset:3px}
       .em-ok{display:none;text-align:center;padding:6px 10px}
       .em-ok small{display:block;font-weight:800;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:#E3B45C}
-      .em-ok b{display:block;font-weight:800;font-size:3rem;line-height:1.05;color:#fff;font-variant-numeric:lining-nums}
+      .em-ok b{display:block;font-weight:800;font-size:clamp(2.2rem,6vw,3rem);line-height:1.05;color:#fff;font-variant-numeric:lining-nums}
       .em-ok span{display:block;font-size:.95rem;color:rgba(240,232,217,.8)}
       .em-rsvp.is-done .em-form{display:none}.em-rsvp.is-done .em-ok{display:block}
       .em-err{grid-column:1/-1;margin:0;font-weight:600;color:#FFB4A8}
@@ -1139,16 +1139,16 @@
       function fmt(x){ return Number(x).toLocaleString('es-MX'); }
       function pintaN(){ pers.innerHTML=n+'<small>'+(n===1?'persona':'personas')+'</small>'; }
       function total(t){ t=parseInt(t,10)||0; document.getElementById('emTotal').textContent=fmt(t); document.querySelector('#emCount span').textContent=t===0?'personas han confirmado · ¡sé de los primeros!':(t===1?'persona ya confirmó su asistencia':'personas ya confirmaron su asistencia'); }
-      function listo(num,p){ box.classList.add('is-done'); document.getElementById('emNum').textContent=num?('#'+fmt(num)):'✓'; document.getElementById('emOkTxt').textContent=(p>1?'Confirmaste '+p+' personas. ':'')+'¡Te esperamos el 21 y 22 de diciembre!'; }
+      function listo(num,p,de){ box.classList.add('is-done'); document.getElementById('emNum').textContent=num?((de&&de!==num)?('#'+fmt(de)+' al #'+fmt(num)):('#'+fmt(num))):'✓'; document.querySelector('.em-ok small').textContent=(de&&de!==num)?'Sus números de asistente':'Tu número de asistente'; document.getElementById('emOkTxt').textContent=(p>1?'Confirmaste '+p+' personas. ':'')+'¡Te esperamos el 21 y 22 de diciembre!'; }
       document.getElementById('emMenos').onclick=function(){ if(n>1){n--;pintaN();} };
       document.getElementById('emMas').onclick=function(){ if(n<20){n++;pintaN();} };
-      try{ var g=JSON.parse(localStorage.getItem(KEY)||'null'); if(g) listo(g.numero,g.personas); }catch(e){}
+      try{ var g=JSON.parse(localStorage.getItem(KEY)||'null'); if(g) listo(g.numero,g.personas,g.desde); }catch(e){}
       fetch(API,{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){ if(d) total((d.porTipo||{})[TIPO]); }).catch(function(){});
       btn.onclick=function(){
         btn.disabled=true; btn.textContent='Registrando…'; err.hidden=true;
         fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tipo:TIPO,personas:n})})
           .then(function(r){ return r.json().catch(function(){return {};}).then(function(d){ if(!r.ok) throw new Error(d.error||'error'); return d; }); })
-          .then(function(d){ try{ localStorage.setItem(KEY,JSON.stringify({numero:d.numero,personas:n})); }catch(e){} listo(d.numero,n); if(d.total) total(d.total); })
+          .then(function(d){ try{ localStorage.setItem(KEY,JSON.stringify({numero:d.hasta||d.numero,desde:d.desde,personas:n})); }catch(e){} listo(d.hasta||d.numero,n,d.desde); if(d.total) total(d.total); })
           .catch(function(){ err.textContent='No se pudo registrar en este momento. Intenta de nuevo en unos minutos.'; err.hidden=false; btn.disabled=false; btn.textContent='Confirmar asistencia'; });
       };
     })();

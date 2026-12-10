@@ -72,24 +72,26 @@ export default async function handler(req, res) {
   try {
     const name = `${PREFIX}${slug}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}-p${personas}.txt`;
     await put(name, '1', { access: BLOB_ACCESS, contentType: 'text/plain', addRandomSuffix: false });
-    // número de asistencia: posición de este registro entre los de su tipo
-    let numero = null, total = 0;
+    // números de asistente: cada persona recibe un número consecutivo (un grupo de 5 recibe 5 números)
+    let desde = null, hasta = null, total = 0;
     try {
-      const keys = []; let cursor;
+      const items = []; let cursor;
       do {
         const r = await list({ prefix: `${PREFIX}${slug}/`, cursor, limit: 1000 });
         for (const b of r.blobs) {
-          keys.push(b.pathname);
           const m = b.pathname.match(/-p(\d+)\.txt$/);
-          total += m ? Math.max(1, Math.min(200, parseInt(m[1], 10) || 1)) : 1;
+          items.push([b.pathname, m ? Math.max(1, Math.min(200, parseInt(m[1], 10) || 1)) : 1]);
         }
         cursor = r.hasMore ? r.cursor : undefined;
       } while (cursor);
-      if (!keys.includes(name)) { keys.push(name); total += personas; }
-      keys.sort();
-      numero = keys.indexOf(name) + 1;
+      if (!items.some((x) => x[0] === name)) items.push([name, personas]);
+      items.sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
+      for (const [k, p] of items) {
+        if (k === name) { desde = total + 1; hasta = total + p; }
+        total += p;
+      }
     } catch { /* el registro ya quedó guardado aunque no se pueda numerar */ }
-    return res.status(200).json({ ok: true, numero, total });
+    return res.status(200).json({ ok: true, numero: hasta, desde, hasta, total });
   } catch {
     return res.status(500).json({ error: 'No se pudo registrar' });
   }
