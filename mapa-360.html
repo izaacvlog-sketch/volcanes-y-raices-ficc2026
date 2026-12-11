@@ -182,7 +182,7 @@ html.embed,html.embed body{height:auto}
       <form class="box" id="loginBox" hidden autocomplete="on">
         <h2>Acceso administrador</h2>
         <p class="note">Usa la misma contraseña del panel de la revista.</p>
-        <label class="field">Contraseña<input type="password" id="loginPw" autocomplete="current-password" required></label>
+        <label class="field">Contraseña<input type="password" id="loginPw" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" required></label>
         <button class="btn primary" id="loginBtn" type="submit">Entrar a editar</button>
       </form>
       <div class="box save" id="saveBox" hidden>
@@ -1351,7 +1351,7 @@ if (ADMIN && !EMBED) {
   $('loginBox').addEventListener('submit', async e => {
     e.preventDefault();
     const b = $('loginBtn'); b.disabled = true; b.textContent = 'Revisando…';
-    try { await tryLogin($('loginPw').value); $('loginPw').value = ''; enableAdmin(); showMsg('Listo. Ya puedes editar el mapa.', false, 3000); }
+    try { await tryLogin($('loginPw').value.trim()); $('loginPw').value = ''; enableAdmin(); showMsg('Listo. Ya puedes editar el mapa.', false, 3000); }
     catch (err) { showMsg(err.message, true, 5000); }
     b.disabled = false; b.textContent = 'Entrar a editar';
   });
