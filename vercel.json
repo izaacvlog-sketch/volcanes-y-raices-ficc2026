@@ -23,6 +23,11 @@
       "permanent": false
     },
     {
+      "source": "/stands",
+      "destination": "/mapa-360",
+      "permanent": false
+    },
+    {
       "source": "/mapa",
       "destination": "/mapa-360",
       "permanent": false
