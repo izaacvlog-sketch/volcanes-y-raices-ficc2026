@@ -193,6 +193,8 @@ html.embed,html.embed body{height:auto}
       <div class="box" id="addBox" hidden>
         <h2>Agregar a la esfera</h2>
         <button class="btn primary" id="addZone">+ Delinear zona o puesto</button>
+        <button class="btn" id="addSpace">+ Espacio de 6 × 3 m</button>
+        <p class="note">Pone un rectángulo de 6 m de largo por 3 m de ancho en el piso, al centro de lo que estás viendo. Después puedes mover sus esquinas. La medida usa la altura de la cámara de esta vista (en “Esta vista”).</p>
         <p class="note">Toca las esquinas del área sobre la foto, una por una. Queda pintada en verde.</p>
         <label class="field">Texto principal<input type="text" id="nTitle" maxlength="40" placeholder="Ej. Zona de Café"></label>
         <label class="field">Texto pequeño (opcional)<input type="text" id="nSub" maxlength="40" placeholder="Ej. Zona 3 · Cafeterías"></label>
@@ -244,6 +246,7 @@ html.embed,html.embed body{height:auto}
       <div class="box" id="setBox" hidden>
         <h2>Esta vista</h2>
         <label class="field">Nombre de la pestaña<input type="text" id="fView" maxlength="30" placeholder="Ej. Escenario"></label>
+        <label class="field">Altura de la cámara al tomar la foto (m)<input type="number" id="fCamH" min="0.5" max="300" step="0.1" inputmode="decimal"></label>
         <label class="btn" for="panoInput">Subir o cambiar foto 360</label>
         <input id="panoInput" type="file" accept="image/jpeg,image/png,image/webp" hidden>
         <p class="note">Cada vista guarda su propia foto, zonas y letreros.</p>
@@ -769,6 +772,7 @@ function renderChrome(){
   }
   renderList(); renderSel(); renderZoneUI(); drawOverlay(); renderZPins(); syncQbar(); renderHandles(); renderTabs();
   if (canEditUI() && document.activeElement !== $('fView')) $('fView').value = V.name || '';
+  if (canEditUI() && document.activeElement !== $('fCamH')) $('fCamH').value = V.camH || 1.7;
 }
 function markDirty(){ dirty = true; }
 window.addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
@@ -903,6 +907,18 @@ function renderZoneUI(){
   } else if (z.status !== 'disponible') add('p', '', z.status === 'apartado' ? 'Este espacio ya está apartado.' : 'Este espacio ya está ocupado.');
 }
 $('addZone').onclick = () => { drawing = []; sel = null; selZone = null; renderChrome(); };
+$('addSpace').onclick = () => {
+  // rectángulo de 6 m × 3 m sobre el piso, al centro de la vista
+  const camH = Math.max(0.5, +V.camH || 1.7), k = ALT / camH; // unidades por metro
+  const v = viewDir(); if (v.y > -0.25) { v.y = -0.25; } v.normalize();
+  const t = ALT / -v.y, cx = v.x * t, cz = v.z * t;
+  const f = new THREE.Vector2(v.x, v.z).normalize(), r = new THREE.Vector2(-f.y, f.x);
+  const hl = 3 * k, hw = 1.5 * k;
+  const pt = (a, b) => dirToUV(new THREE.Vector3(cx + r.x * a + f.x * b, -ALT, cz + r.y * a + f.y * b).normalize());
+  const used = V.zones.map(z => parseInt(z.num, 10)).filter(n => !isNaN(n));
+  const z = { id: uid(), num: String(used.length ? Math.max.apply(null, used) + 1 : 1), name: 'Espacio 6 × 3 m', status: 'disponible', pts: [pt(-hl, -hw), pt(hl, -hw), pt(hl, hw), pt(-hl, hw)] };
+  drawing = null; sel = null; V.zones.push(z); markDirty(); selectZone(z.id);
+};
 $('dUndo').onclick = () => { if (drawing) { drawing.pop(); renderChrome(); } };
 $('dCancel').onclick = () => { drawing = null; renderChrome(); };
 $('dDone').onclick = () => {
@@ -1147,6 +1163,7 @@ function switchView(i){
   lon = 45; lat = -30; fov = 80;
   setPano(); rebuildAll(); renderChrome();
 }
+$('fCamH').addEventListener('input', () => { const h = parseFloat($('fCamH').value); if (h > 0) { V.camH = h; markDirty(); $('saveBox').hidden = !art; } });
 $('fView').addEventListener('input', () => { V.name = $('fView').value.trim() || 'Vista'; markDirty(); $('saveBox').hidden = !art; renderTabs(); });
 
 /* ===== esquinas editables de las zonas ===== */
