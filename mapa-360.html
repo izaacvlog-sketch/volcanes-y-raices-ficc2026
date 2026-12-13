@@ -60,6 +60,12 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
 .range-row{display:flex;justify-content:space-between;align-items:baseline}
 .range-row b{font-variant-numeric:tabular-nums;color:var(--crema);font-weight:600}
 .row{display:flex;flex-wrap:wrap;gap:8px}
+.dims{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 10px}
+.dims input{font:inherit;font-size:1.05rem;color:var(--crema);background:var(--field);border:1px solid var(--line);border-radius:10px;padding:9px 11px;width:100%}
+.szrow{display:grid;grid-template-columns:auto 44px 1fr 44px;gap:6px;align-items:center;margin:4px 0}
+.szrow span{font-size:.86rem;color:var(--muted);min-width:52px}
+.szrow .btn{width:44px;height:44px;padding:0;justify-content:center;font-size:1.2rem}
+.szrow input{font:inherit;font-size:1.05rem;text-align:center;color:var(--crema);background:var(--field);border:1px solid var(--line);border-radius:10px;padding:8px 4px;width:100%;min-width:0}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;max-height:420px;overflow-y:auto}
 .list li button{width:100%;font:inherit;display:flex;align-items:center;gap:10px;text-align:left;background:none;border:none;border-bottom:1px solid var(--line);color:var(--crema);padding:10px 4px;cursor:pointer}
@@ -206,12 +212,16 @@ html.embed,html.embed body{height:auto}
       <div class="box" id="addBox" hidden>
         <h2>Agregar a la esfera</h2>
         <button class="btn primary" id="addZone">+ Delinear zona o puesto</button>
+        <div class="dims">
+          <label class="field">Largo del bloque (m)<input type="number" id="bL" value="6" min="0.5" max="100" step="0.5" inputmode="decimal"></label>
+          <label class="field">Ancho del bloque (m)<input type="number" id="bA" value="3" min="0.5" max="100" step="0.5" inputmode="decimal"></label>
+        </div>
         <div class="row">
           <button class="btn" id="addSpace">+ Espacio de 6 × 3 m</button>
           <button class="btn" id="addSpace6">+ 6 espacios de 1.5 × 2 m</button>
           <button class="btn" id="addSpace4">+ 4 espacios de 1.5 × 3 m</button>
         </div>
-        <p class="note">Pone en el piso, al centro de lo que estás viendo, un bloque de 6 m de largo por 3 m de ancho: entero, dividido en 6 espacios de 1.5 × 2 m o en 4 espacios de 1.5 × 3 m. Cada espacio queda como zona con su número; después puedes mover sus esquinas. La medida usa la altura de la cámara de esta vista (en “Esta vista”).</p>
+        <p class="note">Escribe el largo y el ancho del bloque y elige cómo dividirlo. Se pone en el piso, al centro de lo que estás viendo, y cada espacio queda como zona con su número. Después puedes moverlo, girarlo o cambiarle el tamaño desde su tarjeta. La medida usa la altura de la cámara de esta vista (en “Esta vista”).</p>
         <p class="note">Toca las esquinas del área sobre la foto, una por una. Queda pintada en verde.</p>
         <label class="field">Texto principal<input type="text" id="nTitle" maxlength="40" placeholder="Ej. Zona de Café"></label>
         <label class="field">Texto pequeño (opcional)<input type="text" id="nSub" maxlength="40" placeholder="Ej. Zona 3 · Cafeterías"></label>
@@ -875,12 +885,12 @@ function renderZPins(){
     zpinEls.push({ el: b, pos: centroidDir(z.pts).multiplyScalar(R * 0.9) });
   });
 }
-function renderZoneUI(){
+function renderZoneUI(force){
   const z = V.zones.find(x => x.id === selZone);
   $('zoneBox').hidden = true;
   const card = $('zcard');
   if (!z || drawing) { card.hidden = true; card.dataset.zid = ''; return; }
-  if (canEditUI() && card.dataset.zid === z.id && !card.hidden && card.contains(document.activeElement)) return;
+  if (!force && canEditUI() && card.dataset.zid === z.id && !card.hidden && card.contains(document.activeElement)) return;
   card.hidden = false; card.innerHTML = ''; card.dataset.zid = z.id;
   card.classList.toggle('top', canEditUI());
   const add = (tag, cls, text, parent) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; (parent || card).appendChild(e); return e; };
@@ -901,10 +911,24 @@ function renderZoneUI(){
     i2.value = z.name || ''; i2.maxLength = 50; i2.placeholder = 'Ej. Cafetería';
     const upd = () => { z.num = i1.value.trim(); z.name = i2.value.trim(); markDirty(); $('saveBox').hidden = !art; $('zcHead').textContent = 'Zona ' + (z.num || ''); renderList(); renderZPins(); };
     i1.addEventListener('input', upd); i2.addEventListener('input', upd);
+    const S = groupSize(z);
+    if (S) {
+      add('p', '', z.grp && moveAll ? 'Tamaño de todo el bloque:' : 'Tamaño de este espacio:', wrap);
+      [['Largo', 'L'], ['Ancho', 'A']].forEach(([lab, key]) => {
+        const row = add('div', 'szrow', null, wrap); add('span', '', lab, row);
+        const mi = add('button', 'btn', '−', row), inp = add('input', '', null, row), pl = add('button', 'btn', '+', row);
+        mi.type = pl.type = 'button'; mi.setAttribute('aria-label', lab + ' menos 50 cm'); pl.setAttribute('aria-label', lab + ' más 50 cm');
+        inp.type = 'number'; inp.step = '0.1'; inp.min = '0.3'; inp.inputMode = 'decimal'; inp.value = fm(S[key]); inp.setAttribute('aria-label', lab + ' en metros');
+        const set = val => { const c = groupSize(z); if (!c || !(val >= 0.3)) return; key === 'L' ? resizeGroup(z, val, c.A) : resizeGroup(z, c.L, val); };
+        mi.onclick = () => set(Math.round((S[key] - 0.5) * 10) / 10); pl.onclick = () => set(Math.round((S[key] + 0.5) * 10) / 10);
+        inp.onchange = () => set(parseFloat(String(inp.value).replace(',', '.')));
+      });
+      add('p', '', 'En metros. Escribe la medida o usa − y + (50 cm por toque).', wrap);
+    }
     add('p', '', 'Mover: arrastra el círculo ✥ del centro, o usa las flechas (50 cm por toque).', wrap);
     if (z.grp) {
       const lb = add('label', 'check', null, wrap), cb = add('input', '', null, lb); cb.type = 'checkbox'; cb.checked = moveAll; add('span', '', ' Mover todo el bloque', lb);
-      cb.onchange = () => { moveAll = cb.checked; renderHandles(); };
+      cb.onchange = () => { moveAll = cb.checked; renderHandles(); renderZoneUI(true); };
     }
     const pad = add('div', 'mvpad', null, wrap);
     [['⟲', () => rotGroup(z, 15), 'Girar a la izquierda'], ['↑', () => nudge(z, 0, 1), 'Mover hacia el fondo'], ['⟳', () => rotGroup(z, -15), 'Girar a la derecha'],
@@ -939,18 +963,28 @@ function addBlock(rows, cols){
   const v = viewDir(); if (v.y > -0.25) { v.y = -0.25; } v.normalize();
   const t = ALT / -v.y, cx = v.x * t, cz = v.z * t;
   const f = new THREE.Vector2(v.x, v.z).normalize(), r = new THREE.Vector2(-f.y, f.x);
-  const L = 6 * k, A = 3 * k, dl = L / rows, da = A / cols;
+  const Lm = blockDims()[0], Am = blockDims()[1];
+  const L = Lm * k, A = Am * k, dl = L / rows, da = A / cols;
   const pt = (a, b) => dirToUV(new THREE.Vector3(cx + r.x * a + f.x * b, -ALT, cz + r.y * a + f.y * b).normalize());
   const used = V.zones.map(z => parseInt(z.num, 10)).filter(n => !isNaN(n));
   let n = used.length ? Math.max.apply(null, used) + 1 : 1, last = null; const grp = rows * cols > 1 ? uid() : undefined;
-  const name = rows * cols === 1 ? 'Espacio 6 × 3 m' : 'Espacio ' + (6 / rows).toFixed(rows === 4 ? 1 : 0).replace('.0', '') + ' × 1.5 m';
+  const name = 'Espacio ' + fm(Am / cols) + ' × ' + fm(Lm / rows) + ' m';
   for (let i = 0; i < rows; i++) for (let j = 0; j < cols; j++) {
     const a0 = -L / 2 + i * dl, a1 = a0 + dl, b0 = -A / 2 + j * da, b1 = b0 + da;
-    last = { id: uid(), num: String(n++), name: rows * cols === 1 ? name : (cols === 2 ? 'Espacio 1.5 × ' + (6 / rows) + ' m' : name), status: 'disponible', grp, pts: [pt(a0, b0), pt(a1, b0), pt(a1, b1), pt(a0, b1)] };
+    last = { id: uid(), num: String(n++), name, status: 'disponible', grp, pts: [pt(a0, b0), pt(a1, b0), pt(a1, b1), pt(a0, b1)] };
     V.zones.push(last);
   }
   drawing = null; sel = null; markDirty(); selectZone(last.id);
 }
+function fm(x){ return String(Math.round(x * 100) / 100); }
+function blockDims(){ const c = (id, d) => { const x = parseFloat(String($(id).value).replace(',', '.')); return x > 0 ? Math.min(100, x) : d; }; return [c('bL', 6), c('bA', 3)]; }
+function blockLabels(){
+  const [L, A] = blockDims();
+  $('addSpace').textContent = '+ Un espacio de ' + fm(L) + ' × ' + fm(A) + ' m';
+  $('addSpace6').textContent = '+ 6 espacios de ' + fm(A / 2) + ' × ' + fm(L / 3) + ' m';
+  $('addSpace4').textContent = '+ 4 espacios de ' + fm(A / 2) + ' × ' + fm(L / 2) + ' m';
+}
+$('bL').addEventListener('input', blockLabels); $('bA').addEventListener('input', blockLabels); blockLabels();
 $('addSpace').onclick = () => addBlock(1, 1);
 $('addSpace6').onclick = () => addBlock(3, 2);
 $('addSpace4').onclick = () => addBlock(2, 2);
@@ -1236,6 +1270,24 @@ function rotGroup(z, deg){
   const a = deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
   zs.forEach(q => { q.pts = q.pts.map(p => { const g = uvToGround(p), x = g[0] - cx, y = g[1] - cz; return groundToUV([cx + x * c - y * s, cz + x * s + y * c]); }); });
   afterMove();
+}
+function groupSize(z){
+  const zs = groupOf(z), g = zs.map(q => q.pts.map(uvToGround)), p = g[0];
+  if (!p || p.length < 3) return null;
+  let u = [p[1][0] - p[0][0], p[1][1] - p[0][1]], lu = Math.hypot(u[0], u[1]) || 1; u = [u[0] / lu, u[1] / lu];
+  const w = [-u[1], u[0]], all = [].concat.apply([], g);
+  const cx = all.reduce((a, q) => a + q[0], 0) / all.length, cz = all.reduce((a, q) => a + q[1], 0) / all.length;
+  let a0 = 1e9, a1 = -1e9, b0 = 1e9, b1 = -1e9;
+  all.forEach(q => { const a = (q[0] - cx) * u[0] + (q[1] - cz) * u[1], b = (q[0] - cx) * w[0] + (q[1] - cz) * w[1]; a0 = Math.min(a0, a); a1 = Math.max(a1, a); b0 = Math.min(b0, b); b1 = Math.max(b1, b); });
+  const k = unitsPerM();
+  return { zs, g, u, w, cx, cz, L: (a1 - a0) / k, A: (b1 - b0) / k };
+}
+function resizeGroup(z, newL, newA){
+  const S = groupSize(z); if (!S || !(newL > 0) || !(newA > 0)) return;
+  const sl = newL / (S.L || newL), sa = newA / (S.A || newA);
+  S.zs.forEach((q, i) => { q.pts = S.g[i].map(p => { const x = p[0] - S.cx, y = p[1] - S.cz, a = x * S.u[0] + y * S.u[1], b = x * S.w[0] + y * S.w[1];
+    return groundToUV([S.cx + S.u[0] * a * sl + S.w[0] * b * sa, S.cz + S.u[1] * a * sl + S.w[1] * b * sa]); }); });
+  afterMove(); renderZoneUI(true);
 }
 function hitGround(e){ pointerRay(e); const h = ray.intersectObject(pano)[0]; if (!h) return null; const d = h.point.clone().normalize(); if (d.y > -0.02) return null; return [d.x * ALT / -d.y, d.z * ALT / -d.y]; }
 
