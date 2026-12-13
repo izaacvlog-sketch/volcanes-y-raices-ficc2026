@@ -23,6 +23,16 @@
       "permanent": false
     },
     {
+      "source": "/mapa",
+      "destination": "/mapa-360",
+      "permanent": false
+    },
+    {
+      "source": "/mapa360",
+      "destination": "/mapa-360",
+      "permanent": false
+    },
+    {
       "source": "/ficc",
       "destination": "/ficc-2026",
       "permanent": true
