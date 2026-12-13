@@ -103,6 +103,18 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
 .vh::after{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--oro);border:3px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.55)}
 .vh.active::after{inset:4px;background:#fff;border-color:var(--oro)}
 .vh:active{cursor:grabbing}
+.vh.mv{width:56px;height:56px;margin:-28px 0 0 -28px;cursor:move}
+.vh.mv::after{inset:6px;background:rgba(33,21,15,.85);border-color:var(--oro)}
+.vh.mv::before{content:"✥";position:absolute;inset:0;display:grid;place-items:center;color:var(--oro);font-size:26px;z-index:1;pointer-events:none}
+.mvpad{display:grid;grid-template-columns:repeat(3,44px);gap:6px;justify-content:start;align-items:center}
+.mvpad .btn{width:44px;height:44px;padding:0;justify-content:center;font-size:1.1rem}
+.fsbar{position:absolute;top:12px;right:12px;z-index:5;display:flex;gap:8px}
+.fsbar .btn{background:rgba(33,21,15,.85);backdrop-filter:blur(6px);min-height:44px}
+.app.full .stage{position:fixed;inset:0;height:100dvh;max-height:none;min-height:0;border-radius:0;border:0;z-index:50}
+.app.full .panel{position:fixed;top:12px;right:12px;bottom:12px;width:min(360px,calc(100% - 24px));overflow-y:auto;z-index:60;background:var(--coffee-2);border:1px solid var(--line);border-radius:18px;padding:12px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.app.full .fsbar{right:auto;left:12px;top:auto;bottom:12px}
+.app.full.nopanel .panel{display:none}
+@media (max-width:880px){.app.full .panel{top:auto;height:46dvh;left:12px;width:auto}}
 .zedit .row{gap:6px}
 .zedit input{font:inherit;font-size:.95rem;color:var(--crema);background:var(--field);border:1px solid var(--line);border-radius:10px;padding:8px 10px;width:100%}
 .zedit label{display:flex;flex-direction:column;gap:4px;font-size:.74rem;color:var(--muted)}
@@ -147,6 +159,7 @@ html.embed,html.embed body{height:auto}
       <div class="tag" id="tag" hidden>Ejemplo · sube tu foto 360 del parque</div>
       <div id="zpins"></div>
       <div id="vhandles"></div>
+      <div class="fsbar"><button class="btn" id="fsBtn" type="button">⛶ Pantalla grande</button><button class="btn" id="panelBtn" type="button" hidden>Ocultar panel</button></div>
       <div class="drawbar" id="drawbar" hidden>
         <span id="drawText">Toca las esquinas del puesto, una por una.</span>
         <button class="btn" id="dUndo">Deshacer punto</button>
@@ -888,6 +901,15 @@ function renderZoneUI(){
     i2.value = z.name || ''; i2.maxLength = 50; i2.placeholder = 'Ej. Cafetería';
     const upd = () => { z.num = i1.value.trim(); z.name = i2.value.trim(); markDirty(); $('saveBox').hidden = !art; $('zcHead').textContent = 'Zona ' + (z.num || ''); renderList(); renderZPins(); };
     i1.addEventListener('input', upd); i2.addEventListener('input', upd);
+    add('p', '', 'Mover: arrastra el círculo ✥ del centro, o usa las flechas (50 cm por toque).', wrap);
+    if (z.grp) {
+      const lb = add('label', 'check', null, wrap), cb = add('input', '', null, lb); cb.type = 'checkbox'; cb.checked = moveAll; add('span', '', ' Mover todo el bloque', lb);
+      cb.onchange = () => { moveAll = cb.checked; renderHandles(); };
+    }
+    const pad = add('div', 'mvpad', null, wrap);
+    [['⟲', () => rotGroup(z, 15), 'Girar a la izquierda'], ['↑', () => nudge(z, 0, 1), 'Mover hacia el fondo'], ['⟳', () => rotGroup(z, -15), 'Girar a la derecha'],
+     ['←', () => nudge(z, -1, 0), 'Mover a la izquierda'], ['↓', () => nudge(z, 0, -1), 'Mover hacia acá'], ['→', () => nudge(z, 1, 0), 'Mover a la derecha']]
+      .forEach(([t, fn, l]) => { const b = add('button', 'btn', t, pad); b.type = 'button'; b.setAttribute('aria-label', l); b.onclick = fn; });
     const r2 = add('div', 'row', null, wrap);
     add('button', 'btn primary', 'Listo', r2).onclick = () => selectZone(null);
     const del = add('button', 'btn danger', 'Borrar zona', r2);
@@ -920,11 +942,11 @@ function addBlock(rows, cols){
   const L = 6 * k, A = 3 * k, dl = L / rows, da = A / cols;
   const pt = (a, b) => dirToUV(new THREE.Vector3(cx + r.x * a + f.x * b, -ALT, cz + r.y * a + f.y * b).normalize());
   const used = V.zones.map(z => parseInt(z.num, 10)).filter(n => !isNaN(n));
-  let n = used.length ? Math.max.apply(null, used) + 1 : 1, last = null;
+  let n = used.length ? Math.max.apply(null, used) + 1 : 1, last = null; const grp = rows * cols > 1 ? uid() : undefined;
   const name = rows * cols === 1 ? 'Espacio 6 × 3 m' : 'Espacio ' + (6 / rows).toFixed(rows === 4 ? 1 : 0).replace('.0', '') + ' × 1.5 m';
   for (let i = 0; i < rows; i++) for (let j = 0; j < cols; j++) {
     const a0 = -L / 2 + i * dl, a1 = a0 + dl, b0 = -A / 2 + j * da, b1 = b0 + da;
-    last = { id: uid(), num: String(n++), name: rows * cols === 1 ? name : (cols === 2 ? 'Espacio 1.5 × ' + (6 / rows) + ' m' : name), status: 'disponible', pts: [pt(a0, b0), pt(a1, b0), pt(a1, b1), pt(a0, b1)] };
+    last = { id: uid(), num: String(n++), name: rows * cols === 1 ? name : (cols === 2 ? 'Espacio 1.5 × ' + (6 / rows) + ' m' : name), status: 'disponible', grp, pts: [pt(a0, b0), pt(a1, b0), pt(a1, b1), pt(a0, b1)] };
     V.zones.push(last);
   }
   drawing = null; sel = null; markDirty(); selectZone(last.id);
@@ -1085,7 +1107,7 @@ function pickItem(e){
 }
 const pointers = new Map(); let pinch = 0, downAt = null, moved = 0, dragItem = null;
 stage.addEventListener('pointerdown', e => {
-  if (e.target.closest && e.target.closest('.drawbar,.zcard,.qbar,.zpin,.hint,.vh')) return;
+  if (e.target.closest && e.target.closest('.drawbar,.zcard,.qbar,.zpin,.hint,.vh,.fsbar')) return;
   stage.setPointerCapture(e.pointerId);
   pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
   fly = null;
@@ -1176,8 +1198,46 @@ function switchView(i){
   lon = 45; lat = -30; fov = 80;
   setPano(); rebuildAll(); renderChrome();
 }
+/* ===== pantalla grande ===== */
+{
+  const app = document.querySelector('.app');
+  const setFull = on => {
+    app.classList.toggle('full', on); app.classList.remove('nopanel');
+    $('fsBtn').textContent = on ? '✕ Salir de pantalla grande' : '⛶ Pantalla grande';
+    $('panelBtn').hidden = !on; $('panelBtn').textContent = 'Ocultar panel';
+    try { if (on && !document.fullscreenElement && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {}); if (!on && document.fullscreenElement) document.exitFullscreen().catch(() => {}); } catch (e) {}
+    setTimeout(resize, 60);
+  };
+  $('fsBtn').onclick = () => setFull(!app.classList.contains('full'));
+  $('panelBtn').onclick = () => { const h = app.classList.toggle('nopanel'); $('panelBtn').textContent = h ? 'Mostrar panel' : 'Ocultar panel'; };
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && app.classList.contains('full')) setFull(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && app.classList.contains('full') && !document.fullscreenElement) setFull(false); });
+}
 $('fCamH').addEventListener('input', () => { const h = parseFloat($('fCamH').value); if (h > 0) { V.camH = h; markDirty(); $('saveBox').hidden = !art; } });
 $('fView').addEventListener('input', () => { V.name = $('fView').value.trim() || 'Vista'; markDirty(); $('saveBox').hidden = !art; renderTabs(); });
+
+/* ===== mover y girar zonas sobre el piso ===== */
+let moveAll = true;
+function groupOf(z){ return z.grp && moveAll ? V.zones.filter(q => q.grp === z.grp) : [z]; }
+const _gd = new THREE.Vector3();
+function uvToGround(p){ uvToDir(p[0], p[1], _gd); const y = Math.min(_gd.y, -0.02); return [_gd.x * ALT / -y, _gd.z * ALT / -y]; }
+function groundToUV(g){ return dirToUV(new THREE.Vector3(g[0], -ALT, g[1]).normalize()); }
+function unitsPerM(){ return ALT / Math.max(0.5, +V.camH || 1.7); }
+function shiftGroup(zs, dx, dz){ zs.forEach(q => { q.pts = q.pts.map(p => { const g = uvToGround(p); return groundToUV([g[0] + dx, g[1] + dz]); }); }); }
+function afterMove(){ markDirty(); $('saveBox').hidden = !art; drawOverlay(); renderZPins(); renderHandles(); }
+function nudge(z, sx, sy){
+  const v = viewDir(), f = new THREE.Vector2(v.x, v.z); if (f.lengthSq() < 1e-6) f.set(0, -1); f.normalize();
+  const r = new THREE.Vector2(-f.y, f.x), k = 0.5 * unitsPerM();
+  shiftGroup(groupOf(z), (r.x * sx + f.x * sy) * k, (r.y * sx + f.y * sy) * k); afterMove();
+}
+function rotGroup(z, deg){
+  const zs = groupOf(z), all = []; zs.forEach(q => q.pts.forEach(p => all.push(uvToGround(p))));
+  const cx = all.reduce((a, g) => a + g[0], 0) / all.length, cz = all.reduce((a, g) => a + g[1], 0) / all.length;
+  const a = deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+  zs.forEach(q => { q.pts = q.pts.map(p => { const g = uvToGround(p), x = g[0] - cx, y = g[1] - cz; return groundToUV([cx + x * c - y * s, cz + x * s + y * c]); }); });
+  afterMove();
+}
+function hitGround(e){ pointerRay(e); const h = ray.intersectObject(pano)[0]; if (!h) return null; const d = h.point.clone().normalize(); if (d.y > -0.02) return null; return [d.x * ALT / -d.y, d.z * ALT / -d.y]; }
 
 /* ===== esquinas editables de las zonas ===== */
 let vhEls = [], vhDrag = null, zonesDirty = false;
@@ -1217,6 +1277,23 @@ function renderHandles(){
     box.appendChild(b);
     vhEls.push({ el: b, i });
   });
+  const z = !drawing && V.zones.find(x => x.id === selZone);
+  if (z) {
+    const m = document.createElement('button');
+    m.className = 'vh mv'; m.type = 'button'; m.setAttribute('aria-label', 'Arrastra para mover la zona' + (z.grp && moveAll ? ' y su bloque' : ''));
+    let st = null;
+    m.addEventListener('pointerdown', e => { e.stopPropagation(); e.preventDefault(); const g = hitGround(e); if (!g) return; m.setPointerCapture(e.pointerId); st = { g, snap: groupOf(z).map(q => ({ q, pts: q.pts.map(p => p.slice()) })) }; m.classList.add('active'); });
+    m.addEventListener('pointermove', e => {
+      if (!st) return; const g = hitGround(e); if (!g) return;
+      const dx = g[0] - st.g[0], dz = g[1] - st.g[1];
+      st.snap.forEach(o => { o.q.pts = o.pts.map(p => { const q = uvToGround(p); return groundToUV([q[0] + dx, q[1] + dz]); }); });
+      zonesDirty = true; st.moved = true;
+    });
+    const end = () => { if (!st) return; const mv = st.moved; st = null; m.classList.remove('active'); if (mv) afterMove(); };
+    m.addEventListener('pointerup', end); m.addEventListener('pointercancel', end);
+    m.addEventListener('click', e => e.stopPropagation());
+    box.appendChild(m); vhEls.push({ el: m, i: -1, z });
+  }
 }
 const vhv = new THREE.Vector3();
 function placeHandles(){
@@ -1224,8 +1301,8 @@ function placeHandles(){
   const pts = handlePts(); if (!pts) return;
   const w = stage.clientWidth, h = stage.clientHeight;
   vhEls.forEach(v => {
-    const p = pts[v.i]; if (!p) { v.el.hidden = true; return; }
-    uvToDir(p[0], p[1], vhv).multiplyScalar(ZR).project(camera);
+    if (v.i < 0) { const all = []; groupOf(v.z).forEach(q => q.pts.forEach(p => all.push(p))); vhv.copy(centroidDir(all)).multiplyScalar(ZR).project(camera); }
+    else { const p = pts[v.i]; if (!p) { v.el.hidden = true; return; } uvToDir(p[0], p[1], vhv).multiplyScalar(ZR).project(camera); }
     const vis = vhv.z < 1 && Math.abs(vhv.x) < 1.1 && Math.abs(vhv.y) < 1.1;
     v.el.hidden = !vis;
     if (vis) v.el.style.transform = 'translate(' + ((vhv.x + 1) / 2 * w).toFixed(1) + 'px,' + ((1 - vhv.y) / 2 * h).toFixed(1) + 'px)';
