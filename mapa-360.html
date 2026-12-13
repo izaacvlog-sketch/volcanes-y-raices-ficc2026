@@ -193,8 +193,12 @@ html.embed,html.embed body{height:auto}
       <div class="box" id="addBox" hidden>
         <h2>Agregar a la esfera</h2>
         <button class="btn primary" id="addZone">+ Delinear zona o puesto</button>
-        <button class="btn" id="addSpace">+ Espacio de 6 × 3 m</button>
-        <p class="note">Pone un rectángulo de 6 m de largo por 3 m de ancho en el piso, al centro de lo que estás viendo. Después puedes mover sus esquinas. La medida usa la altura de la cámara de esta vista (en “Esta vista”).</p>
+        <div class="row">
+          <button class="btn" id="addSpace">+ Espacio de 6 × 3 m</button>
+          <button class="btn" id="addSpace6">+ 6 espacios de 1.5 × 2 m</button>
+          <button class="btn" id="addSpace4">+ 4 espacios de 1.5 × 3 m</button>
+        </div>
+        <p class="note">Pone en el piso, al centro de lo que estás viendo, un bloque de 6 m de largo por 3 m de ancho: entero, dividido en 6 espacios de 1.5 × 2 m o en 4 espacios de 1.5 × 3 m. Cada espacio queda como zona con su número; después puedes mover sus esquinas. La medida usa la altura de la cámara de esta vista (en “Esta vista”).</p>
         <p class="note">Toca las esquinas del área sobre la foto, una por una. Queda pintada en verde.</p>
         <label class="field">Texto principal<input type="text" id="nTitle" maxlength="40" placeholder="Ej. Zona de Café"></label>
         <label class="field">Texto pequeño (opcional)<input type="text" id="nSub" maxlength="40" placeholder="Ej. Zona 3 · Cafeterías"></label>
@@ -907,18 +911,27 @@ function renderZoneUI(){
   } else if (z.status !== 'disponible') add('p', '', z.status === 'apartado' ? 'Este espacio ya está apartado.' : 'Este espacio ya está ocupado.');
 }
 $('addZone').onclick = () => { drawing = []; sel = null; selZone = null; renderChrome(); };
-$('addSpace').onclick = () => {
-  // rectángulo de 6 m × 3 m sobre el piso, al centro de la vista
+function addBlock(rows, cols){
+  // bloque de 6 m (largo) × 3 m (ancho) sobre el piso, al centro de la vista, dividido en rows × cols espacios
   const camH = Math.max(0.5, +V.camH || 1.7), k = ALT / camH; // unidades por metro
   const v = viewDir(); if (v.y > -0.25) { v.y = -0.25; } v.normalize();
   const t = ALT / -v.y, cx = v.x * t, cz = v.z * t;
   const f = new THREE.Vector2(v.x, v.z).normalize(), r = new THREE.Vector2(-f.y, f.x);
-  const hl = 3 * k, hw = 1.5 * k;
+  const L = 6 * k, A = 3 * k, dl = L / rows, da = A / cols;
   const pt = (a, b) => dirToUV(new THREE.Vector3(cx + r.x * a + f.x * b, -ALT, cz + r.y * a + f.y * b).normalize());
   const used = V.zones.map(z => parseInt(z.num, 10)).filter(n => !isNaN(n));
-  const z = { id: uid(), num: String(used.length ? Math.max.apply(null, used) + 1 : 1), name: 'Espacio 6 × 3 m', status: 'disponible', pts: [pt(-hl, -hw), pt(hl, -hw), pt(hl, hw), pt(-hl, hw)] };
-  drawing = null; sel = null; V.zones.push(z); markDirty(); selectZone(z.id);
-};
+  let n = used.length ? Math.max.apply(null, used) + 1 : 1, last = null;
+  const name = rows * cols === 1 ? 'Espacio 6 × 3 m' : 'Espacio ' + (6 / rows).toFixed(rows === 4 ? 1 : 0).replace('.0', '') + ' × 1.5 m';
+  for (let i = 0; i < rows; i++) for (let j = 0; j < cols; j++) {
+    const a0 = -L / 2 + i * dl, a1 = a0 + dl, b0 = -A / 2 + j * da, b1 = b0 + da;
+    last = { id: uid(), num: String(n++), name: rows * cols === 1 ? name : (cols === 2 ? 'Espacio 1.5 × ' + (6 / rows) + ' m' : name), status: 'disponible', pts: [pt(a0, b0), pt(a1, b0), pt(a1, b1), pt(a0, b1)] };
+    V.zones.push(last);
+  }
+  drawing = null; sel = null; markDirty(); selectZone(last.id);
+}
+$('addSpace').onclick = () => addBlock(1, 1);
+$('addSpace6').onclick = () => addBlock(3, 2);
+$('addSpace4').onclick = () => addBlock(2, 2);
 $('dUndo').onclick = () => { if (drawing) { drawing.pop(); renderChrome(); } };
 $('dCancel').onclick = () => { drawing = null; renderChrome(); };
 $('dDone').onclick = () => {
