@@ -18,6 +18,8 @@ const TIPOS = {
   'Patrocinador': 'patrocinador',
   'Torneo de Ajedrez': 'ajedrez',
   'Encuentro Marimbístico': 'marimba',
+  'Orquesta · Viernes 18': 'orquesta-18',
+  'Orquesta · Sábado 19': 'orquesta-19',
 };
 const NOMBRES = Object.fromEntries(Object.entries(TIPOS).map(([k, v]) => [v, k]));
 
@@ -34,7 +36,7 @@ export default async function handler(req, res) {
       do {
         const r = await list({ prefix: PREFIX, cursor, limit: 1000 });
         for (const b of r.blobs) {
-          const m = b.pathname.slice(PREFIX.length).match(/^([a-z-]+)\/.*-p(\d+)\.txt$/);
+          const m = b.pathname.slice(PREFIX.length).match(/^([a-z0-9-]+)\/.*-p(\d+)\.txt$/);
           if (!m) continue;
           const tipo = NOMBRES[m[1]] || m[1];
           const p = Math.max(1, Math.min(200, parseInt(m[2], 10) || 1));
