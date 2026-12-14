@@ -1033,92 +1033,91 @@
 
   <section class="ficc-block om-wrap" id="orquesta" aria-labelledby="om-title">
     <style>
-      .om-wrap{position:relative;isolation:isolate;overflow:hidden;color:#F0E8D9;font-family:'Manrope',sans-serif;background:#0F0906}
-      .om-wrap::before{content:"";position:absolute;inset:0;z-index:-2;background:url(/assets/ficc/orquesta-fondo.jpg) center 40%/cover no-repeat;transform:scale(1.04)}
-      .om-wrap::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(15,9,6,.9) 0%,rgba(15,9,6,.78) 40%,rgba(15,9,6,.93) 100%),radial-gradient(60% 50% at 50% 0%,rgba(227,180,92,.14),transparent 70%)}
-      .om-staff{position:absolute;left:0;right:0;top:46px;height:42px;z-index:-1;opacity:.22;background:repeating-linear-gradient(180deg,#E3B45C 0 1px,transparent 1px 10px)}
-      .om-head{text-align:center;max-width:760px;margin:0 auto clamp(30px,5vw,52px)}
-      .om-eyebrow{display:inline-flex;align-items:center;gap:14px;font-weight:700;font-size:.85rem;letter-spacing:.32em;text-transform:uppercase;color:#E3B45C}
-      .om-eyebrow::before,.om-eyebrow::after{content:"";width:46px;height:1px;background:linear-gradient(90deg,transparent,#E3B45C)}
-      .om-eyebrow::after{transform:scaleX(-1)}
-      .om-head h2{margin:16px 0 14px;font-family:'Cormorant Garamond',Georgia,serif !important;font-weight:600;font-size:clamp(2.7rem,6.4vw,4.8rem);line-height:.98;letter-spacing:-.01em;color:#FBF5EA}
-      .om-head h2 i{display:block;font-style:italic;font-weight:500;color:#E3B45C}
-      .om-orn{display:block;margin:6px auto 16px;color:#E3B45C;font-size:1.3rem;letter-spacing:.6em;opacity:.85}
-      .om-lead{font-size:1.2rem;line-height:1.65;margin:0 auto;color:#EADFCB;max-width:620px}
-      .om-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);gap:clamp(28px,5vw,64px);align-items:center}
-      .om-dates{display:grid;gap:16px;margin:0 0 22px;padding:0;list-style:none}
-      .om-dates li{display:grid;grid-template-columns:96px 1fr;gap:20px;align-items:center;padding:20px 22px;border-radius:4px;background:linear-gradient(90deg,rgba(227,180,92,.1),rgba(227,180,92,.02));border:1px solid rgba(227,180,92,.35);border-left:3px solid #E3B45C}
-      .om-day{display:flex;flex-direction:column;align-items:center;justify-content:center;height:92px;border:1px solid rgba(227,180,92,.6);border-radius:2px;color:#F6EEE2}
-      .om-day small{font-weight:700;font-size:.8rem;letter-spacing:.24em;color:#E3B45C}
-      .om-day b{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:3rem;line-height:.95}
-      .om-dates h3{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:1.85rem;line-height:1.05;color:#FBF5EA}
-      .om-dates p{margin:6px 0 0;font-size:1.1rem;color:#E6D6BC}
-      .om-dates p b{color:#F2C46E;font-weight:800}
-      .om-place{font-size:1.15rem;margin:0 0 22px;color:#EADFCB}
-      .om-place b{color:#F2C46E}
-      .om-music{display:inline-flex;align-items:center;gap:14px;padding:16px 26px 16px 18px;border-radius:999px;border:1px solid #E3B45C;background:rgba(15,9,6,.55);color:#FBF5EA;font:inherit;font-weight:700;font-size:1.1rem;cursor:pointer;transition:background .2s,color .2s}
-      .om-music:hover,.om-music:focus-visible{background:#E3B45C;color:#1A100A}
-      .om-music .om-ic{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#E3B45C;color:#1A100A;font-size:1.1rem}
-      .om-music:hover .om-ic{background:#1A100A;color:#E3B45C}
-      .om-eq{display:none;align-items:flex-end;gap:3px;height:18px}
-      .om-eq i{width:3px;background:currentColor;animation:omeq 1s ease-in-out infinite}
-      .om-eq i:nth-child(2){animation-delay:.2s}.om-eq i:nth-child(3){animation-delay:.4s}.om-eq i:nth-child(4){animation-delay:.1s}
-      .om-music.is-on .om-eq{display:inline-flex}
-      @keyframes omeq{0%,100%{height:4px}50%{height:18px}}
-      @media (prefers-reduced-motion:reduce){.om-eq i{animation:none;height:10px}}
-      .om-video{position:relative;margin:0;justify-self:center;width:100%;max-width:460px;padding:12px;border:1px solid rgba(227,180,92,.45);background:rgba(15,9,6,.5)}
-      .om-video::before{content:"";position:absolute;inset:-7px;border:1px solid rgba(227,180,92,.18);pointer-events:none}
-      .om-video video{display:block;width:100%;aspect-ratio:4/5;height:auto;background:#000}
-      .om-video figcaption{margin-top:12px;text-align:center;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:1.2rem;color:rgba(240,232,217,.85)}
-      .om-car{position:relative;margin-top:clamp(36px,5vw,60px);overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-      .om-track{display:flex;gap:18px;width:max-content;margin:0;padding:6px 0;list-style:none;animation:omcar 60s linear infinite}
+      .om-wrap{position:relative;isolation:isolate;overflow:hidden;color:#EFE6D6;font-family:'Manrope',sans-serif;background:#120B07}
+      .om-wrap::before{content:"";position:absolute;inset:0;z-index:-3;background:url(/assets/ficc/orquesta-fondo.jpg) 60% 35%/cover no-repeat;filter:saturate(.75) contrast(1.05)}
+      .om-wrap::after{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(120% 90% at 75% 25%,rgba(18,11,7,.55) 0%,rgba(18,11,7,.88) 55%,#120B07 100%),linear-gradient(90deg,rgba(18,11,7,.92) 0%,rgba(18,11,7,.6) 55%,rgba(18,11,7,.75) 100%)}
+      .om-grain{position:absolute;inset:0;z-index:-1;opacity:.09;mix-blend-mode:overlay;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .85  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");pointer-events:none}
+      .om-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(36px,6vw,90px);align-items:center}
+      .om-kick{display:flex;align-items:center;gap:16px;font-weight:700;font-size:.78rem;letter-spacing:.34em;text-transform:uppercase;color:#D9B26A}
+      .om-kick::before{content:"";width:56px;height:1px;background:#D9B26A}
+      .om-title{margin:22px 0 0;font-family:'Cormorant Garamond',Georgia,serif !important;color:#F7F0E3;line-height:.86;letter-spacing:-.015em}
+      .om-title .l1{display:block;font-family:'Cormorant Garamond',Georgia,serif !important;font-style:italic;font-weight:500;font-size:clamp(3.2rem,6.4vw,5.6rem);color:#E8D3A6}
+      .om-title .l2{display:block;font-family:'Cormorant Garamond',Georgia,serif !important;font-weight:600;font-size:clamp(3.4rem,6.6vw,5.8rem);margin-left:clamp(14px,3vw,48px);text-shadow:0 20px 60px rgba(0,0,0,.6)}
+      .om-title .l3{display:block;margin:18px 0 0 clamp(16px,3.1vw,50px);font-family:'Manrope',sans-serif !important;font-weight:700;font-size:clamp(.82rem,1.3vw,1rem);letter-spacing:.42em;text-transform:uppercase;color:#D9B26A;line-height:1.5}
+      .om-wrap .om-lead{margin:30px 0 0;max-width:34ch;font-family:'Cormorant Garamond',Georgia,serif !important;font-size:clamp(1.35rem,2vw,1.6rem);line-height:1.45;color:#E4D8C3}
+      .om-prog{margin:34px 0 0;padding:0;list-style:none;border-top:1px solid rgba(217,178,106,.4)}
+      .om-prog li{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:baseline;padding:18px 0;border-bottom:1px solid rgba(217,178,106,.4)}
+      .om-wrap .om-prog .n{font-family:'Cormorant Garamond',Georgia,serif !important;font-style:italic;font-weight:500;font-size:clamp(3.6rem,6vw,4.6rem);line-height:.8;color:#D9B26A;min-width:1.25em}
+      .om-prog .w small{display:block;font-weight:700;font-size:.74rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(239,230,214,.7)}
+      .om-prog .w b{display:block;margin-top:4px;font-family:'Cormorant Garamond',Georgia,serif !important;font-weight:600;font-size:clamp(1.6rem,2.4vw,2rem);line-height:1.05;color:#F7F0E3}
+      .om-prog .h{font-weight:700;font-size:1.1rem;color:#E8D3A6;white-space:nowrap;font-variant-numeric:lining-nums}
+      .om-foot{display:flex;flex-wrap:wrap;align-items:center;gap:18px 30px;margin-top:26px}
+      .om-place{margin:0;font-size:1.05rem;color:rgba(239,230,214,.85)}
+      .om-place b{display:block;font-family:'Cormorant Garamond',Georgia,serif !important;font-weight:600;font-size:1.45rem;color:#F7F0E3}
+      .om-music{display:inline-flex;align-items:center;gap:14px;padding:0;border:0;background:none;color:#F7F0E3;font:inherit;font-weight:700;font-size:1.02rem;letter-spacing:.02em;cursor:pointer}
+      .om-music .c{position:relative;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;border:1px solid #D9B26A;color:#D9B26A;transition:background .25s,color .25s}
+      .om-music .c::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1px solid rgba(217,178,106,.25)}
+      .om-music:hover .c,.om-music:focus-visible .c{background:#D9B26A;color:#120B07}
+      .om-music .c svg{width:20px;height:20px}
+      .om-music .ps{display:none}.om-music.is-on .ps{display:block}.om-music.is-on .pl{display:none}
+      .om-music .t{border-bottom:1px solid rgba(217,178,106,.6);padding-bottom:2px}
+      .om-music.is-on .c::after{animation:ompulse 1.8s ease-out infinite}
+      @keyframes ompulse{0%{transform:scale(1);opacity:1}100%{transform:scale(1.35);opacity:0}}
+      .om-media{position:relative;justify-self:center;width:100%;max-width:440px;margin:0}
+      .om-media::before{content:"";position:absolute;left:22px;top:22px;right:-22px;bottom:-22px;border:1px solid rgba(217,178,106,.55);z-index:-1}
+      .om-media video{display:block;width:100%;aspect-ratio:4/5;height:auto;background:#000;box-shadow:0 40px 80px rgba(0,0,0,.65),0 6px 18px rgba(0,0,0,.5)}
+      .om-anchor{position:absolute;left:-30px;bottom:-34px;width:64px;height:64px;padding:12px;border-radius:50%;background:#120B07;color:#D9B26A;border:1px solid rgba(217,178,106,.55)}
+      .om-media figcaption{margin-top:38px;text-align:right;font-family:'Cormorant Garamond',Georgia,serif !important;font-style:italic;font-size:1.15rem;color:rgba(239,230,214,.75)}
+      .om-car{position:relative;margin-top:clamp(50px,7vw,90px);overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+      .om-track{display:flex;align-items:center;gap:22px;width:max-content;margin:0;padding:20px 0 26px;list-style:none;animation:omcar 70s linear infinite}
       .om-car:hover .om-track,.om-car:focus-within .om-track{animation-play-state:paused}
       .om-track li{flex:0 0 auto}
-      .om-track a{display:block;border:1px solid rgba(227,180,92,.45);padding:6px;background:rgba(15,9,6,.6);transition:transform .3s ease,border-color .3s}
-      .om-track a:hover{transform:translateY(-4px);border-color:#E3B45C}
-      .om-track img{display:block;height:clamp(180px,24vw,280px);width:auto}
-      @keyframes omcar{to{transform:translateX(calc(-50% - 9px))}}
-      @media (prefers-reduced-motion:reduce){.om-track{animation-duration:200s}}
-      .om-cred{margin:14px 0 0;text-align:center;font-size:.95rem;color:rgba(240,232,217,.65)}
-      @media (max-width:860px){.om-grid{grid-template-columns:1fr}.om-video{max-width:500px}}
-      @media (max-width:420px){.om-eyebrow{letter-spacing:.18em;font-size:.78rem}.om-eyebrow::before,.om-eyebrow::after{width:24px}.om-dates li{grid-template-columns:76px 1fr;gap:14px;padding:16px}.om-day{height:78px}.om-day b{font-size:2.5rem}.om-music{width:100%;justify-content:center}}
+      .om-track li:nth-child(odd){transform:translateY(-8px)}.om-track li:nth-child(even){transform:translateY(8px)}
+      .om-track a{display:block;box-shadow:0 18px 40px rgba(0,0,0,.55);transition:transform .35s ease,filter .35s}
+      .om-track img{display:block;height:clamp(170px,22vw,260px);width:auto;filter:saturate(.85) contrast(1.05)}
+      .om-track a:hover{transform:scale(1.03)}.om-track a:hover img{filter:none}
+      @keyframes omcar{to{transform:translateX(calc(-50% - 11px))}}
+      @media (prefers-reduced-motion:reduce){.om-track{animation-duration:220s}.om-music.is-on .c::after{animation:none}}
+      .om-cred{margin:6px 0 0;text-align:center;font-size:.9rem;letter-spacing:.04em;color:rgba(239,230,214,.55)}
+      @media (max-width:860px){.om-grid{grid-template-columns:1fr}.om-media{max-width:420px;margin-top:10px}.om-anchor{left:-12px}}
+      @media (max-width:420px){.om-prog li{grid-template-columns:auto 1fr;gap:6px 16px}.om-prog .h{grid-column:2}.om-kick{letter-spacing:.24em}.om-title .l3{letter-spacing:.28em}}
     </style>
-    <div class="om-staff" aria-hidden="true"></div>
+    <div class="om-grain" aria-hidden="true"></div>
     <div class="wrap">
-      <header class="om-head" data-reveal>
-        <span class="om-eyebrow">Concierto · Música en vivo</span>
-        <h2 id="om-title">Orquesta Filarmónica <i>de la Marina</i></h2>
-        <span class="om-orn" aria-hidden="true">♪ ◆ ♪</span>
-        <p class="om-lead">La Orquesta Filarmónica de la Marina da dos conciertos en el Festival Internacional del Café: la apertura el viernes 18 y el cierre el sábado 19.</p>
-      </header>
       <div class="om-grid">
         <div data-reveal>
-          <ul class="om-dates">
-            <li><span class="om-day"><small>VIE</small><b>18</b></span><div><h3>Concierto de apertura</h3><p><b>7:30 a 9:00 p.m.</b> · Viernes 18 de diciembre</p></div></li>
-            <li><span class="om-day"><small>SÁB</small><b>19</b></span><div><h3>Concierto de cierre</h3><p><b>7:30 a 9:00 p.m.</b> · Sábado 19 de diciembre</p></div></li>
-          </ul>
-          <p class="om-place">Lugar: <b>Parque Central de Cacahoatán</b></p>
-          <button class="om-music" type="button" id="omMusic" aria-pressed="false"><span class="om-ic" aria-hidden="true">▶</span><span class="om-lbl">Escuchar a la orquesta</span><span class="om-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
-          <audio id="omAudio" src="/assets/ficc/orquesta-musica.m4a" preload="none" loop></audio>
+          <span class="om-kick">Conciertos de gala · FICC 2026</span>
+          <h2 class="om-title" id="om-title"><span class="l1">Orquesta</span><span class="l2">Filarmónica</span><span class="l3">de la Secretaría de Marina</span></h2>
+          <p class="om-lead">Dos noches de música en el Parque Central: el concierto de apertura y el de cierre del Festival Internacional del Café.</p>
+          <ol class="om-prog">
+            <li><span class="n">18</span><span class="w"><small>Viernes</small><b>Concierto de apertura</b></span><span class="h">7:30 – 9:00 p.m.</span></li>
+            <li><span class="n">19</span><span class="w"><small>Sábado</small><b>Concierto de cierre</b></span><span class="h">7:30 – 9:00 p.m.</span></li>
+          </ol>
+          <div class="om-foot">
+            <p class="om-place">Lugar<b>Parque Central de Cacahoatán</b></p>
+            <button class="om-music" type="button" id="omMusic" aria-pressed="false"><span class="c" aria-hidden="true"><svg class="pl" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="ps" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></span><span class="t om-lbl">Escuchar a la orquesta</span></button>
+            <audio id="omAudio" src="/assets/ficc/orquesta-musica.m4a" preload="none" loop></audio>
+          </div>
         </div>
-        <figure class="om-video" data-reveal>
+        <figure class="om-media" data-reveal>
           <video id="omVideo" controls playsinline preload="metadata" poster="/assets/ficc/orquesta-marina-poster.jpg" width="864" height="1080" aria-label="Video de la Orquesta Filarmónica de la Marina">
             <source src="/assets/ficc/orquesta-marina.mp4" type="video/mp4">
           </video>
+          <svg class="om-anchor" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="10" r="5"/><path d="M32 15v40"/><path d="M22 24h20"/><path d="M10 38c2 10 11 17 22 17s20-7 22-17"/><path d="M6 42l4-4 4 4M50 42l4-4 4 4"/></g></svg>
           <figcaption>Dale play para ver a la orquesta</figcaption>
         </figure>
       </div>
       <div class="om-car" data-reveal>
         <ul class="om-track"><li><a href="/assets/ficc/orquesta-foto-1.webp" data-lightbox data-caption="Orquesta Filarmónica de la Secretaría de Marina · Foto de archivo"><img src="/assets/ficc/orquesta-foto-1.webp" width="900" height="598" loading="lazy" alt="La orquesta en un patio de columnas, con los timbales al frente"></a></li><li><a href="/assets/ficc/orquesta-foto-2.webp" data-lightbox data-caption="Orquesta Filarmónica de la Secretaría de Marina · Foto de archivo"><img src="/assets/ficc/orquesta-foto-2.webp" width="900" height="503" loading="lazy" alt="Cantante de la Marina con la orquesta de fondo"></a></li><li><a href="/assets/ficc/orquesta-foto-3.webp" data-lightbox data-caption="Orquesta Filarmónica de la Secretaría de Marina · Foto de archivo"><img src="/assets/ficc/orquesta-foto-3.webp" width="900" height="557" loading="lazy" alt="El director con los brazos en alto frente al público"></a></li><li><a href="/assets/ficc/orquesta-foto-4.webp" data-lightbox data-caption="Orquesta Filarmónica de la Secretaría de Marina · Foto de archivo"><img src="/assets/ficc/orquesta-foto-4.webp" width="900" height="458" loading="lazy" alt="Foto de grupo de la orquesta de la Marina"></a></li><li><a href="/assets/ficc/orquesta-foto-5.webp" data-lightbox data-caption="Orquesta Filarmónica de la Secretaría de Marina · Foto de archivo"><img src="/assets/ficc/orquesta-foto-5.webp" width="900" height="672" loading="lazy" alt="Músicos de la Marina de uniforme blanco tocando en una plaza"></a></li><li><a href="/assets/ficc/orquesta-foto-6.webp" data-lightbox data-caption="Orquesta Filarmónica de la Secretaría de Marina · Foto de archivo"><img src="/assets/ficc/orquesta-foto-6.webp" width="900" height="598" loading="lazy" alt="La orquesta en un escenario al aire libre"></a></li><li><a href="/assets/ficc/orquesta-foto-7.webp" data-lightbox data-caption="Orquesta Filarmónica de la Secretaría de Marina · Foto de archivo"><img src="/assets/ficc/orquesta-foto-7.webp" width="900" height="597" loading="lazy" alt="Percusionistas de la orquesta"></a></li><li><a href="/assets/ficc/orquesta-foto-8.webp" data-lightbox data-caption="Orquesta Filarmónica de la Secretaría de Marina · Foto de archivo"><img src="/assets/ficc/orquesta-foto-8.webp" width="900" height="447" loading="lazy" alt="Sección de cuerdas de la orquesta en concierto"></a></li><li aria-hidden="true"><a href="/assets/ficc/orquesta-foto-1.webp" tabindex="-1" data-lightbox data-caption="Orquesta Filarmónica de la Secretaría de Marina · Foto de archivo"><img src="/assets/ficc/orquesta-foto-1.webp" width="900" height="598" loading="lazy" alt="La orquesta en un patio de columnas, con los timbales al frente"></a></li><li aria-hidden="true"><a href="/assets/ficc/orquesta-foto-2.webp" tabindex="-1" data-lightbox data-caption="Orquesta Filarmónica de la Secretaría de Marina · Foto de archivo"><img src="/assets/ficc/orquesta-foto-2.webp" width="900" height="503" loading="lazy" alt="Cantante de la Marina con la orquesta de fondo"></a></li><li aria-hidden="true"><a href="/assets/ficc/orquesta-foto-3.webp" tabindex="-1" data-lightbox data-caption="Orquesta Filarmónica de la Secretaría de Marina · Foto de archivo"><img src="/assets/ficc/orquesta-foto-3.webp" width="900" height="557" loading="lazy" alt="El director con los brazos en alto frente al público"></a></li><li aria-hidden="true"><a href="/assets/ficc/orquesta-foto-4.webp" tabindex="-1" data-lightbox data-caption="Orquesta Filarmónica de la Secretaría de Marina · Foto de archivo"><img src="/assets/ficc/orquesta-foto-4.webp" width="900" height="458" loading="lazy" alt="Foto de grupo de la orquesta de la Marina"></a></li><li aria-hidden="true"><a href="/assets/ficc/orquesta-foto-5.webp" tabindex="-1" data-lightbox data-caption="Orquesta Filarmónica de la Secretaría de Marina · Foto de archivo"><img src="/assets/ficc/orquesta-foto-5.webp" width="900" height="672" loading="lazy" alt="Músicos de la Marina de uniforme blanco tocando en una plaza"></a></li><li aria-hidden="true"><a href="/assets/ficc/orquesta-foto-6.webp" tabindex="-1" data-lightbox data-caption="Orquesta Filarmónica de la Secretaría de Marina · Foto de archivo"><img src="/assets/ficc/orquesta-foto-6.webp" width="900" height="598" loading="lazy" alt="La orquesta en un escenario al aire libre"></a></li><li aria-hidden="true"><a href="/assets/ficc/orquesta-foto-7.webp" tabindex="-1" data-lightbox data-caption="Orquesta Filarmónica de la Secretaría de Marina · Foto de archivo"><img src="/assets/ficc/orquesta-foto-7.webp" width="900" height="597" loading="lazy" alt="Percusionistas de la orquesta"></a></li><li aria-hidden="true"><a href="/assets/ficc/orquesta-foto-8.webp" tabindex="-1" data-lightbox data-caption="Orquesta Filarmónica de la Secretaría de Marina · Foto de archivo"><img src="/assets/ficc/orquesta-foto-8.webp" width="900" height="447" loading="lazy" alt="Sección de cuerdas de la orquesta en concierto"></a></li></ul>
       </div>
-      <p class="om-cred">Fotos de archivo de la Orquesta Filarmónica de la Secretaría de Marina. Toca una para verla en grande.</p>
+      <p class="om-cred">Fotos de archivo · Orquesta Filarmónica de la Secretaría de Marina. Toca una para verla en grande.</p>
     </div>
     <script>
     (function(){
       var b=document.getElementById('omMusic'),a=document.getElementById('omAudio'),v=document.getElementById('omVideo');
       if(!b||!a)return;
-      var ic=b.querySelector('.om-ic'),lb=b.querySelector('.om-lbl');
-      function ui(on){b.classList.toggle('is-on',on);b.setAttribute('aria-pressed',on?'true':'false');ic.textContent=on?'❚❚':'▶';lb.textContent=on?'Pausar la música':'Escuchar a la orquesta';}
+      var lb=b.querySelector('.om-lbl');
+      function ui(on){b.classList.toggle('is-on',on);b.setAttribute('aria-pressed',on?'true':'false');lb.textContent=on?'Pausar la música':'Escuchar a la orquesta';}
       b.addEventListener('click',function(){if(a.paused){a.volume=.85;var p=a.play();if(p&&p.catch)p.catch(function(){ui(false)});if(v&&!v.paused)v.pause();}else{a.pause();}});
       a.addEventListener('play',function(){ui(true)});a.addEventListener('pause',function(){ui(false)});
       if(v)v.addEventListener('play',function(){if(!a.paused)a.pause();});
