@@ -124,9 +124,9 @@
     if(!items.length) return;
     const box = document.createElement('dialog');
     box.className = 'lightbox';
-    box.innerHTML = '<button type="button" class="lb-close" aria-label="Cerrar">×</button><button type="button" class="lb-prev" aria-label="Foto anterior">‹</button><figure><img alt=""><figcaption></figcaption></figure><button type="button" class="lb-next" aria-label="Foto siguiente">›</button>';
+    box.innerHTML = '<button type="button" class="lb-close" aria-label="Cerrar">×</button><button type="button" class="lb-prev" aria-label="Foto anterior">‹</button><figure><img alt=""><figcaption></figcaption><a class="lb-dl" href="#" download><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6 11 6 6 6-6"/><path d="M4 21h16"/></svg><span>Descargar imagen</span></a></figure><button type="button" class="lb-next" aria-label="Foto siguiente">›</button>';
     document.body.appendChild(box);
-    const img = box.querySelector('img'), cap = box.querySelector('figcaption');
+    const img = box.querySelector('img'), cap = box.querySelector('figcaption'), dl = box.querySelector('.lb-dl');
     let idx = 0;
     const visible = () => items.filter(a=>!a.closest('[hidden]') && a.offsetParent !== null);
     function show(i){
@@ -136,6 +136,9 @@
       img.src = a.getAttribute('href');
       img.alt = a.querySelector('img') ? a.querySelector('img').alt : '';
       cap.textContent = a.dataset.caption || '';
+      const href = a.getAttribute('href'), ext = (href.split('?')[0].match(/\.\w+$/) || ['.jpg'])[0];
+      const base = (a.dataset.caption || href.split('/').pop().split('.')[0]).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\w]+/g,'_').slice(0,80).replace(/^_+|_+$/g,'') || 'imagen';
+      dl.href = href; dl.setAttribute('download', base + ext);
     }
     items.forEach(a=>a.addEventListener('click', e=>{
       if(typeof box.showModal !== 'function') return; // very old browsers: just open the image
