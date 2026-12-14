@@ -23,6 +23,11 @@
       "permanent": false
     },
     {
+      "source": "/orquesta",
+      "destination": "/ficc-2026#orquesta",
+      "permanent": false
+    },
+    {
       "source": "/stands",
       "destination": "/mapa-360",
       "permanent": false
