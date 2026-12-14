@@ -1,5 +1,6 @@
 import { put, list } from '@vercel/blob';
 import { blobReady, BLOB_ACCESS } from '../lib/auth.js';
+import { kvReady, kv, kvPipe } from '../lib/kv.js';
 
 // Contador de registros del FICC 2026.
 //   POST /api/registros {tipo, personas} -> suma un registro (no guarda datos personales)
@@ -24,7 +25,66 @@ const TIPOS = {
 };
 const NOMBRES = Object.fromEntries(Object.entries(TIPOS).map(([k, v]) => [v, k]));
 
+const K = 'ficc2026:reg:';
+
+// Pasa una sola vez los conteos que ya había en Blob (list sigue funcionando aunque el Blob esté suspendido).
+async function seedFromBlob() {
+  if (await kv(['GET', K + '_seeded'])) return;
+  if (!blobReady()) { await kv(['SET', K + '_seeded', '1']); return; }
+  const porSlug = {}; let registros = 0, cursor;
+  try {
+    do {
+      const r = await list({ prefix: PREFIX, cursor, limit: 1000 });
+      for (const b of r.blobs) {
+        const m = b.pathname.slice(PREFIX.length).match(/^([a-z0-9-]+)\/.*-p(\d+)\.txt$/);
+        if (!m) continue;
+        registros += 1;
+        porSlug[m[1]] = (porSlug[m[1]] || 0) + Math.max(1, Math.min(200, parseInt(m[2], 10) || 1));
+      }
+      cursor = r.hasMore ? r.cursor : undefined;
+    } while (cursor);
+  } catch { return; } // si no se pudo leer, se intenta en la próxima visita
+  const ok = await kv(['SET', K + '_seeded', '1', 'NX']);
+  if (!ok) return;
+  const cmds = Object.entries(porSlug).map(([slug, n]) => ['INCRBY', K + slug, n]);
+  if (registros) cmds.push(['INCRBY', K + '_registros', registros]);
+  if (cmds.length) await kvPipe(cmds);
+}
+
+async function handlerKV(req, res) {
+  await seedFromBlob().catch(() => {});
+  const slugs = Object.values(TIPOS);
+  if (req.method === 'GET') {
+    try {
+      const vals = await kvPipe([['MGET', ...slugs.map((x) => K + x)], ['GET', K + '_registros']]);
+      const porTipo = {}; let asistentes = 0;
+      (vals[0] || []).forEach((v, i) => { const n = parseInt(v, 10) || 0; if (n) { porTipo[NOMBRES[slugs[i]]] = n; asistentes += n; } });
+      res.setHeader('Cache-Control', 'public, s-maxage=20, stale-while-revalidate=60');
+      return res.status(200).json({ registros: parseInt(vals[1], 10) || 0, asistentes, porTipo });
+    } catch {
+      res.setHeader('Cache-Control', 'no-store');
+      return res.status(500).json({ error: 'No se pudo leer el contador' });
+    }
+  }
+  if (req.method !== 'POST') { res.setHeader('Allow', 'GET, POST'); return res.status(405).json({ error: 'Método no permitido' }); }
+  res.setHeader('Cache-Control', 'no-store');
+  const origin = String(req.headers.origin || req.headers.referer || '');
+  if (origin && !/revistavolcanesyraices\.com\.mx|vercel\.app|localhost/.test(origin)) return res.status(403).json({ error: 'Origen no permitido' });
+  const body = typeof req.body === 'string' ? safeJson(req.body) : (req.body || {});
+  const slug = TIPOS[String(body.tipo || '')];
+  if (!slug) return res.status(400).json({ error: 'Tipo de registro inválido' });
+  const personas = Math.max(1, Math.min(200, parseInt(body.personas, 10) || 1));
+  try {
+    const [total] = await kvPipe([['INCRBY', K + slug, personas], ['INCR', K + '_registros']]);
+    const hasta = parseInt(total, 10) || personas;
+    return res.status(200).json({ ok: true, numero: hasta, desde: hasta - personas + 1, hasta, total: hasta });
+  } catch (e) {
+    return res.status(500).json({ error: 'No se pudo registrar', detalle: String((e && e.message) || e).slice(0, 200) });
+  }
+}
+
 export default async function handler(req, res) {
+  if (kvReady()) return handlerKV(req, res);
   if (!blobReady()) {
     res.setHeader('Cache-Control', 'no-store');
     return res.status(503).json({ error: 'Almacenamiento no configurado' });

@@ -1,4 +1,5 @@
 import { passwordOk, sleep, readJsonBody, blobReady } from '../lib/auth.js';
+import { kvReady } from '../lib/kv.js';
 
 // POST /api/auth  { password }  ->  200 if the admin password is right.
 export default async function handler(req, res) {
@@ -19,6 +20,6 @@ export default async function handler(req, res) {
   }
   return res.status(200).json({
     ok: true,
-    storageReady: blobReady(),
+    storageReady: kvReady() || blobReady(),
   });
 }
