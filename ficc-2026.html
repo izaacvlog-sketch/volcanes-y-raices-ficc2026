@@ -1087,11 +1087,14 @@
       .om-posters p{margin:clamp(30px,4vw,46px) 0 0;font-size:1rem;color:#6B4E36}
       @media (max-width:860px){.om-posters ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 18px;max-width:520px}.om-posters li{margin:0}.om-posters li:nth-child(1){transform:rotate(-4deg)}.om-posters li:nth-child(2){transform:rotate(3deg) translateY(14px)}.om-posters li:nth-child(3){transform:rotate(2deg)}.om-posters li:nth-child(4){transform:rotate(-3deg) translateY(14px)}}
       .om-rsvp{position:relative;isolation:isolate;margin-top:clamp(56px,7vw,90px);padding:clamp(18px,3vw,34px);border-radius:28px;overflow:hidden}
-      .om-rsvp>.bg{position:absolute;inset:0;z-index:-3;background:url(/assets/ficc/orquesta-foto-1.webp) center 40%/cover;transform:scale(1.05)}
-      .om-rsvp>.bg::after{content:"";position:absolute;inset:0;background:radial-gradient(80% 90% at 20% 20%,rgba(217,178,106,.28),transparent 60%),linear-gradient(135deg,rgba(18,11,7,.55),rgba(18,11,7,.82))}
+      .om-rsvp>.bg{position:absolute;inset:0;z-index:-3;background:#120B07}
+      .om-rsvp>.bg i{position:absolute;inset:0;background-size:cover;background-position:center 40%;opacity:0;animation:omslide 36s linear infinite}
+      .om-rsvp>.bg i:first-child{opacity:1}
+      @keyframes omslide{0%{opacity:0;transform:scale(1.04)}4%{opacity:1}17%{opacity:1}22%{opacity:0;transform:scale(1.12)}100%{opacity:0}}
+      .om-rsvp>.bg::after{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(80% 90% at 20% 20%,rgba(217,178,106,.28),transparent 60%),linear-gradient(135deg,rgba(18,11,7,.55),rgba(18,11,7,.82))}
       .om-rsvp>.staff{position:absolute;left:-5%;right:-5%;top:50%;height:220px;margin-top:-110px;z-index:-2;color:#E8D3A6;opacity:.35;pointer-events:none;animation:omstaff 18s ease-in-out infinite alternate}
       @keyframes omstaff{from{transform:translateX(-2%)}to{transform:translateX(2%)}}
-      .om-glass{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(26px,4vw,48px);border-radius:22px;background:linear-gradient(135deg,rgba(255,250,240,.14),rgba(255,250,240,.04));border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(255,255,255,.06),0 30px 70px rgba(0,0,0,.45);-webkit-backdrop-filter:blur(18px) saturate(1.25);backdrop-filter:blur(18px) saturate(1.25)}
+      .om-glass{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(26px,4vw,48px);border-radius:22px;background:linear-gradient(135deg,rgba(255,250,240,.12),rgba(30,18,10,.25));border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(255,255,255,.06),0 30px 70px rgba(0,0,0,.45);-webkit-backdrop-filter:blur(6px) saturate(1.2);backdrop-filter:blur(6px) saturate(1.2)}
       .om-wrap .om-rsvp h3{margin:12px 0 10px;font-family:'Cormorant Garamond',Georgia,serif !important;font-weight:500;font-style:italic;font-size:clamp(2.2rem,4vw,3.2rem);line-height:1;color:#FBF5EA;text-shadow:0 4px 24px rgba(0,0,0,.35)}
       .om-rsvp .om-rv-l p{margin:0;font-size:1.08rem;line-height:1.55;color:#F0E6D4}
       .om-rv-count{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
@@ -1124,7 +1127,7 @@
       .om-rv-ok>span{font-size:1.02rem;color:#F0E6D4}
       .om-rv-err{margin:12px 0 0;color:#FFC2B8;font-weight:700}
       @media (max-width:860px){.om-glass{grid-template-columns:1fr}}
-      @media (prefers-reduced-motion:reduce){.om-rsvp>.staff{animation:none}}
+      @media (prefers-reduced-motion:reduce){.om-rsvp>.staff{animation:none}.om-rsvp>.bg i{animation:none}}
       @supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){.om-glass{background:rgba(40,26,16,.82)}}
       .om-car{position:relative;margin-top:clamp(50px,7vw,90px);overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
       .om-track{display:flex;align-items:center;gap:22px;width:max-content;margin:0;padding:20px 0 26px;list-style:none;animation:omcar 70s linear infinite}
@@ -1169,7 +1172,7 @@
           <figcaption>Dale play para ver a la orquesta</figcaption>
         </figure>
       </div>
-      <div class="om-rsvp" id="omRsvp" data-reveal><div class="bg" aria-hidden="true"></div><svg class="staff" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2"><path d="M0 60 C 300 20, 600 120, 900 50 S 1150 80, 1200 60"/><path d="M0 82 C 300 42, 600 142, 900 72 S 1150 102, 1200 82"/><path d="M0 104 C 300 64, 600 164, 900 94 S 1150 124, 1200 104"/><path d="M0 126 C 300 86, 600 186, 900 116 S 1150 146, 1200 126"/><path d="M0 148 C 300 108, 600 208, 900 138 S 1150 168, 1200 148"/></g><g fill="currentColor"><ellipse cx="180" cy="86" rx="11" ry="8" transform="rotate(-20 180 86)"/><path d="M190 84v-58" stroke="currentColor" stroke-width="2"/><ellipse cx="420" cy="128" rx="11" ry="8" transform="rotate(-20 420 128)"/><ellipse cx="470" cy="112" rx="11" ry="8" transform="rotate(-20 470 112)"/><path d="M430 126v-56M480 110v-56M430 70l50-16" stroke="currentColor" stroke-width="2"/><ellipse cx="760" cy="96" rx="11" ry="8" transform="rotate(-20 760 96)"/><path d="M770 94v-58c10 8 22 14 18 30" stroke="currentColor" stroke-width="2" fill="none"/><ellipse cx="1010" cy="118" rx="11" ry="8" transform="rotate(-20 1010 118)"/><path d="M1020 116v-56" stroke="currentColor" stroke-width="2"/></g></svg><div class="om-glass">
+      <div class="om-rsvp" id="omRsvp" data-reveal><div class="bg" aria-hidden="true"><i style="background-image:url(/assets/ficc/orquesta-foto-1.webp);animation-delay:0s"></i><i style="background-image:url(/assets/ficc/orquesta-foto-3.webp);animation-delay:6s"></i><i style="background-image:url(/assets/ficc/orquesta-foto-5.webp);animation-delay:12s"></i><i style="background-image:url(/assets/ficc/orquesta-foto-2.webp);animation-delay:18s"></i><i style="background-image:url(/assets/ficc/orquesta-foto-6.webp);animation-delay:24s"></i><i style="background-image:url(/assets/ficc/orquesta-foto-4.webp);animation-delay:30s"></i></div><svg class="staff" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2"><path d="M0 60 C 300 20, 600 120, 900 50 S 1150 80, 1200 60"/><path d="M0 82 C 300 42, 600 142, 900 72 S 1150 102, 1200 82"/><path d="M0 104 C 300 64, 600 164, 900 94 S 1150 124, 1200 104"/><path d="M0 126 C 300 86, 600 186, 900 116 S 1150 146, 1200 126"/><path d="M0 148 C 300 108, 600 208, 900 138 S 1150 168, 1200 148"/></g><g fill="currentColor"><ellipse cx="180" cy="86" rx="11" ry="8" transform="rotate(-20 180 86)"/><path d="M190 84v-58" stroke="currentColor" stroke-width="2"/><ellipse cx="420" cy="128" rx="11" ry="8" transform="rotate(-20 420 128)"/><ellipse cx="470" cy="112" rx="11" ry="8" transform="rotate(-20 470 112)"/><path d="M430 126v-56M480 110v-56M430 70l50-16" stroke="currentColor" stroke-width="2"/><ellipse cx="760" cy="96" rx="11" ry="8" transform="rotate(-20 760 96)"/><path d="M770 94v-58c10 8 22 14 18 30" stroke="currentColor" stroke-width="2" fill="none"/><ellipse cx="1010" cy="118" rx="11" ry="8" transform="rotate(-20 1010 118)"/><path d="M1020 116v-56" stroke="currentColor" stroke-width="2"/></g></svg><div class="om-glass">
         <div class="om-rv-l">
           <span class="om-kick">Confirma tu asistencia</span>
           <h3>¿Nos acompañas al concierto?</h3>
@@ -1207,11 +1210,13 @@
         document.getElementById('omMas').onclick=function(){ if(n<20){n++;pintaN();} };
         try{ var g=JSON.parse(localStorage.getItem(KEY)||'null'); if(g&&g.hasta) listo(g); }catch(e){}
         fetch(API,{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(x){ if(x) total((x.porTipo||{})[TIPO]); }).catch(function(){});
+        var tono=new Audio('/assets/ficc/orquesta-confirmacion.m4a'); tono.preload='auto'; tono.volume=.9;
         btn.onclick=function(){
+          try{ tono.load(); }catch(e){}
           btn.disabled=true; btn.querySelector('span').textContent='Registrando…'; err.hidden=true;
           fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tipo:TIPO,personas:n})})
             .then(function(r){ return r.json().catch(function(){return {};}).then(function(x){ if(!r.ok) throw new Error(x.error||'error'); return x; }); })
-            .then(function(x){ var g={desde:x.desde,hasta:x.hasta||x.numero,p:n}; try{ localStorage.setItem(KEY,JSON.stringify(g)); }catch(e){} listo(g); if(x.total) total(x.total); })
+            .then(function(x){ var g={desde:x.desde,hasta:x.hasta||x.numero,p:n}; try{ localStorage.setItem(KEY,JSON.stringify(g)); }catch(e){} listo(g); if(x.total) total(x.total); try{ var bg=document.getElementById('omAudio'); if(bg&&!bg.paused) bg.pause(); tono.currentTime=0; var pp=tono.play(); if(pp&&pp.catch) pp.catch(function(){}); }catch(e){} })
             .catch(function(){ err.textContent='No se pudo registrar en este momento. Intenta de nuevo en unos minutos.'; err.hidden=false; btn.disabled=false; btn.querySelector('span').textContent='Confirmar asistencia'; });
         };
       })();
