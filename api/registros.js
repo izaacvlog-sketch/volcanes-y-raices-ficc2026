@@ -95,8 +95,8 @@ export default async function handler(req, res) {
       }
     } catch { /* el registro ya quedó guardado aunque no se pueda numerar */ }
     return res.status(200).json({ ok: true, numero: hasta, desde, hasta, total });
-  } catch {
-    return res.status(500).json({ error: 'No se pudo registrar' });
+  } catch (e) {
+    return res.status(500).json({ error: 'No se pudo registrar', detalle: String((e && e.message) || e).slice(0, 300) });
   }
 }
 
