@@ -23,11 +23,6 @@
       "permanent": false
     },
     {
-      "source": "/responsiva",
-      "destination": "/ficc-2026#carta-responsiva",
-      "permanent": false
-    },
-    {
       "source": "/stands",
       "destination": "/mapa-360",
       "permanent": false
