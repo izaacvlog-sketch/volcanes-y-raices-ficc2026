@@ -1032,50 +1032,83 @@
 
   <section class="ficc-block om-wrap" id="orquesta" aria-labelledby="om-title">
     <style>
-      .om-wrap{position:relative;isolation:isolate;color:#F0E8D9;font-family:'Manrope',sans-serif;background:#160E09}
-      .om-wrap::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(80% 60% at 85% 10%,rgba(227,180,92,.16),transparent 60%),radial-gradient(70% 50% at 0% 100%,rgba(192,38,27,.2),transparent 60%)}
-      .om-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(26px,5vw,64px);align-items:center}
-      .om-eyebrow{display:inline-block;font-weight:800;font-size:.86rem;letter-spacing:.22em;text-transform:uppercase;color:#E3B45C}
-      .om-grid h2{margin:12px 0 16px;font-weight:800;font-size:clamp(2.3rem,5vw,3.8rem);line-height:1.02;letter-spacing:-.02em;color:#fff}
-      .om-grid h2 i{font-family:'Cormorant Garamond',Georgia,serif !important;font-style:italic;font-weight:600;font-size:1.1em;color:#E3B45C}
-      .om-lead{font-size:1.2rem;line-height:1.6;margin:0 0 22px;color:#F0E8D9}
-      .om-dates{display:grid;gap:12px;margin:0 0 20px;padding:0;list-style:none}
-      .om-dates li{display:grid;grid-template-columns:92px 1fr;gap:16px;align-items:center;padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(227,180,92,.3)}
-      .om-dates li.is-main{background:rgba(192,38,27,.22);border-color:rgba(192,38,27,.7)}
-      .om-day{display:flex;flex-direction:column;align-items:center;justify-content:center;height:84px;border-radius:12px;background:#C0261B;color:#fff}
-      .om-day small{font-weight:800;font-size:.85rem;letter-spacing:.18em}
-      .om-day b{font-weight:800;font-size:2.3rem;line-height:1}
-      .om-dates h3{margin:0;font-weight:800;font-size:1.35rem;color:#fff}
-      .om-dates p{margin:4px 0 0;font-size:1.1rem;color:#E6D6BC}
-      .om-dates p b{color:#F2C46E}
-      .om-place{font-size:1.15rem;margin:0}
+      .om-wrap{position:relative;isolation:isolate;overflow:hidden;color:#F0E8D9;font-family:'Manrope',sans-serif;background:#0F0906}
+      .om-wrap::before{content:"";position:absolute;inset:0;z-index:-2;background:url(/assets/ficc/orquesta-fondo.jpg) center 40%/cover no-repeat;transform:scale(1.04)}
+      .om-wrap::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(15,9,6,.9) 0%,rgba(15,9,6,.78) 40%,rgba(15,9,6,.93) 100%),radial-gradient(60% 50% at 50% 0%,rgba(227,180,92,.14),transparent 70%)}
+      .om-staff{position:absolute;left:0;right:0;top:46px;height:42px;z-index:-1;opacity:.22;background:repeating-linear-gradient(180deg,#E3B45C 0 1px,transparent 1px 10px)}
+      .om-head{text-align:center;max-width:760px;margin:0 auto clamp(30px,5vw,52px)}
+      .om-eyebrow{display:inline-flex;align-items:center;gap:14px;font-weight:700;font-size:.85rem;letter-spacing:.32em;text-transform:uppercase;color:#E3B45C}
+      .om-eyebrow::before,.om-eyebrow::after{content:"";width:46px;height:1px;background:linear-gradient(90deg,transparent,#E3B45C)}
+      .om-eyebrow::after{transform:scaleX(-1)}
+      .om-head h2{margin:16px 0 14px;font-family:'Cormorant Garamond',Georgia,serif !important;font-weight:600;font-size:clamp(2.7rem,6.4vw,4.8rem);line-height:.98;letter-spacing:-.01em;color:#FBF5EA}
+      .om-head h2 i{display:block;font-style:italic;font-weight:500;color:#E3B45C}
+      .om-orn{display:block;margin:6px auto 16px;color:#E3B45C;font-size:1.3rem;letter-spacing:.6em;opacity:.85}
+      .om-lead{font-size:1.2rem;line-height:1.65;margin:0 auto;color:#EADFCB;max-width:620px}
+      .om-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);gap:clamp(28px,5vw,64px);align-items:center}
+      .om-dates{display:grid;gap:16px;margin:0 0 22px;padding:0;list-style:none}
+      .om-dates li{display:grid;grid-template-columns:96px 1fr;gap:20px;align-items:center;padding:20px 22px;border-radius:4px;background:linear-gradient(90deg,rgba(227,180,92,.1),rgba(227,180,92,.02));border:1px solid rgba(227,180,92,.35);border-left:3px solid #E3B45C}
+      .om-day{display:flex;flex-direction:column;align-items:center;justify-content:center;height:92px;border:1px solid rgba(227,180,92,.6);border-radius:2px;color:#F6EEE2}
+      .om-day small{font-weight:700;font-size:.8rem;letter-spacing:.24em;color:#E3B45C}
+      .om-day b{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:3rem;line-height:.95}
+      .om-dates h3{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:1.85rem;line-height:1.05;color:#FBF5EA}
+      .om-dates p{margin:6px 0 0;font-size:1.1rem;color:#E6D6BC}
+      .om-dates p b{color:#F2C46E;font-weight:800}
+      .om-place{font-size:1.15rem;margin:0 0 22px;color:#EADFCB}
       .om-place b{color:#F2C46E}
-      .om-video{position:relative;margin:0;justify-self:center;width:100%;max-width:470px}
-      .om-video video{display:block;width:100%;aspect-ratio:4/5;height:auto;border-radius:20px;background:#000;box-shadow:0 30px 70px rgba(0,0,0,.55);border:1px solid rgba(227,180,92,.35)}
-      .om-video figcaption{margin-top:12px;text-align:center;font-size:1rem;color:rgba(240,232,217,.75)}
-      @media (max-width:860px){.om-grid{grid-template-columns:1fr}.om-video{max-width:520px}}
-      @media (max-width:420px){.om-dates li{grid-template-columns:74px 1fr;gap:12px;padding:14px}.om-day{height:72px}.om-day b{font-size:1.9rem}}
+      .om-music{display:inline-flex;align-items:center;gap:14px;padding:16px 26px 16px 18px;border-radius:999px;border:1px solid #E3B45C;background:rgba(15,9,6,.55);color:#FBF5EA;font:inherit;font-weight:700;font-size:1.1rem;cursor:pointer;transition:background .2s,color .2s}
+      .om-music:hover,.om-music:focus-visible{background:#E3B45C;color:#1A100A}
+      .om-music .om-ic{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#E3B45C;color:#1A100A;font-size:1.1rem}
+      .om-music:hover .om-ic{background:#1A100A;color:#E3B45C}
+      .om-eq{display:none;align-items:flex-end;gap:3px;height:18px}
+      .om-eq i{width:3px;background:currentColor;animation:omeq 1s ease-in-out infinite}
+      .om-eq i:nth-child(2){animation-delay:.2s}.om-eq i:nth-child(3){animation-delay:.4s}.om-eq i:nth-child(4){animation-delay:.1s}
+      .om-music.is-on .om-eq{display:inline-flex}
+      @keyframes omeq{0%,100%{height:4px}50%{height:18px}}
+      @media (prefers-reduced-motion:reduce){.om-eq i{animation:none;height:10px}}
+      .om-video{position:relative;margin:0;justify-self:center;width:100%;max-width:460px;padding:12px;border:1px solid rgba(227,180,92,.45);background:rgba(15,9,6,.5)}
+      .om-video::before{content:"";position:absolute;inset:-7px;border:1px solid rgba(227,180,92,.18);pointer-events:none}
+      .om-video video{display:block;width:100%;aspect-ratio:4/5;height:auto;background:#000}
+      .om-video figcaption{margin-top:12px;text-align:center;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:1.2rem;color:rgba(240,232,217,.85)}
+      @media (max-width:860px){.om-grid{grid-template-columns:1fr}.om-video{max-width:500px}}
+      @media (max-width:420px){.om-eyebrow{letter-spacing:.18em;font-size:.78rem}.om-eyebrow::before,.om-eyebrow::after{width:24px}.om-dates li{grid-template-columns:76px 1fr;gap:14px;padding:16px}.om-day{height:78px}.om-day b{font-size:2.5rem}.om-music{width:100%;justify-content:center}}
     </style>
+    <div class="om-staff" aria-hidden="true"></div>
     <div class="wrap">
+      <header class="om-head" data-reveal>
+        <span class="om-eyebrow">Concierto · Música en vivo</span>
+        <h2 id="om-title">Orquesta Sinfónica <i>de la Marina</i></h2>
+        <span class="om-orn" aria-hidden="true">♪ ◆ ♪</span>
+        <p class="om-lead">La Orquesta Sinfónica de la Marina da dos conciertos en el Festival Internacional del Café: la apertura el viernes 18 y el cierre el sábado 19.</p>
+      </header>
       <div class="om-grid">
         <div data-reveal>
-          <span class="om-eyebrow">Concierto · Música en vivo</span>
-          <h2 id="om-title">Orquesta Sinfónica <i>de la Marina</i></h2>
-          <p class="om-lead">La Orquesta Sinfónica de la Marina da dos conciertos en el Festival Internacional del Café: la apertura el viernes 18 y el cierre el sábado 19.</p>
           <ul class="om-dates">
-            <li class="is-main"><span class="om-day"><small>VIE</small><b>18</b></span><div><h3>Concierto de apertura</h3><p><b>7:30 a 9:00 p.m.</b> · Viernes 18 de diciembre</p></div></li>
+            <li><span class="om-day"><small>VIE</small><b>18</b></span><div><h3>Concierto de apertura</h3><p><b>7:30 a 9:00 p.m.</b> · Viernes 18 de diciembre</p></div></li>
             <li><span class="om-day"><small>SÁB</small><b>19</b></span><div><h3>Concierto de cierre</h3><p><b>7:30 a 9:00 p.m.</b> · Sábado 19 de diciembre</p></div></li>
           </ul>
           <p class="om-place">Lugar: <b>Parque Central de Cacahoatán</b></p>
+          <button class="om-music" type="button" id="omMusic" aria-pressed="false"><span class="om-ic" aria-hidden="true">▶</span><span class="om-lbl">Escuchar a la orquesta</span><span class="om-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+          <audio id="omAudio" src="/assets/ficc/orquesta-musica.m4a" preload="none" loop></audio>
         </div>
         <figure class="om-video" data-reveal>
-          <video controls playsinline preload="metadata" poster="/assets/ficc/orquesta-marina-poster.jpg" width="864" height="1080" aria-label="Video de la Orquesta Sinfónica de la Marina">
+          <video id="omVideo" controls playsinline preload="metadata" poster="/assets/ficc/orquesta-marina-poster.jpg" width="864" height="1080" aria-label="Video de la Orquesta Sinfónica de la Marina">
             <source src="/assets/ficc/orquesta-marina.mp4" type="video/mp4">
           </video>
-          <figcaption>Dale play para ver y escuchar a la orquesta</figcaption>
+          <figcaption>Dale play para ver a la orquesta</figcaption>
         </figure>
       </div>
     </div>
+    <script>
+    (function(){
+      var b=document.getElementById('omMusic'),a=document.getElementById('omAudio'),v=document.getElementById('omVideo');
+      if(!b||!a)return;
+      var ic=b.querySelector('.om-ic'),lb=b.querySelector('.om-lbl');
+      function ui(on){b.classList.toggle('is-on',on);b.setAttribute('aria-pressed',on?'true':'false');ic.textContent=on?'❚❚':'▶';lb.textContent=on?'Pausar la música':'Escuchar a la orquesta';}
+      b.addEventListener('click',function(){if(a.paused){a.volume=.85;var p=a.play();if(p&&p.catch)p.catch(function(){ui(false)});if(v&&!v.paused)v.pause();}else{a.pause();}});
+      a.addEventListener('play',function(){ui(true)});a.addEventListener('pause',function(){ui(false)});
+      if(v)v.addEventListener('play',function(){if(!a.paused)a.pause();});
+    })();
+    </script>
   </section>
 
   <section class="ficc-block em-wrap" id="encuentro-marimbistico" aria-labelledby="em-title">
