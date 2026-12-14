@@ -1086,32 +1086,46 @@
       .om-posters li span{position:absolute;left:0;right:0;bottom:7px;font-family:'Cormorant Garamond',Georgia,serif !important;font-style:italic;font-weight:600;font-size:1.05rem;letter-spacing:0;text-transform:none;color:#5A3A22}
       .om-posters p{margin:clamp(30px,4vw,46px) 0 0;font-size:1rem;color:#6B4E36}
       @media (max-width:860px){.om-posters ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 18px;max-width:520px}.om-posters li{margin:0}.om-posters li:nth-child(1){transform:rotate(-4deg)}.om-posters li:nth-child(2){transform:rotate(3deg) translateY(14px)}.om-posters li:nth-child(3){transform:rotate(2deg)}.om-posters li:nth-child(4){transform:rotate(-3deg) translateY(14px)}}
-      .om-rsvp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:clamp(56px,7vw,90px);padding:clamp(26px,4vw,44px);border:1px solid rgba(217,178,106,.5);background:linear-gradient(135deg,rgba(217,178,106,.12),rgba(217,178,106,.02));position:relative}
-      .om-rsvp::before{content:"";position:absolute;inset:8px;border:1px solid rgba(217,178,106,.18);pointer-events:none}
-      .om-wrap .om-rsvp h3{margin:12px 0 8px;font-family:'Cormorant Garamond',Georgia,serif !important;font-weight:600;font-size:clamp(2rem,3.6vw,2.8rem);line-height:1.02;color:#F7F0E3}
-      .om-rsvp .om-rv-l p{margin:0;font-size:1.08rem;color:#E4D8C3}
-      .om-rv-count{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px;font-size:1rem;color:rgba(239,230,214,.8)}
-      .om-wrap .om-rv-count b{font-family:'Cormorant Garamond',Georgia,serif !important;font-weight:600;font-size:2rem;color:#D9B26A;margin-right:4px}
-      .om-rv-form{display:grid;gap:16px;position:relative}
+      .om-rsvp{position:relative;isolation:isolate;margin-top:clamp(56px,7vw,90px);padding:clamp(18px,3vw,34px);border-radius:28px;overflow:hidden}
+      .om-rsvp>.bg{position:absolute;inset:0;z-index:-3;background:url(/assets/ficc/orquesta-foto-1.webp) center 40%/cover;transform:scale(1.05)}
+      .om-rsvp>.bg::after{content:"";position:absolute;inset:0;background:radial-gradient(80% 90% at 20% 20%,rgba(217,178,106,.28),transparent 60%),linear-gradient(135deg,rgba(18,11,7,.55),rgba(18,11,7,.82))}
+      .om-rsvp>.staff{position:absolute;left:-5%;right:-5%;top:50%;height:220px;margin-top:-110px;z-index:-2;color:#E8D3A6;opacity:.35;pointer-events:none;animation:omstaff 18s ease-in-out infinite alternate}
+      @keyframes omstaff{from{transform:translateX(-2%)}to{transform:translateX(2%)}}
+      .om-glass{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(26px,4vw,48px);border-radius:22px;background:linear-gradient(135deg,rgba(255,250,240,.14),rgba(255,250,240,.04));border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(255,255,255,.06),0 30px 70px rgba(0,0,0,.45);-webkit-backdrop-filter:blur(18px) saturate(1.25);backdrop-filter:blur(18px) saturate(1.25)}
+      .om-wrap .om-rsvp h3{margin:12px 0 10px;font-family:'Cormorant Garamond',Georgia,serif !important;font-weight:500;font-style:italic;font-size:clamp(2.2rem,4vw,3.2rem);line-height:1;color:#FBF5EA;text-shadow:0 4px 24px rgba(0,0,0,.35)}
+      .om-rsvp .om-rv-l p{margin:0;font-size:1.08rem;line-height:1.55;color:#F0E6D4}
+      .om-rv-count{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+      .om-rv-count em{font-style:normal}.om-rv-count span{display:flex;align-items:baseline;gap:8px;padding:10px 16px;border-radius:999px;background:rgba(255,250,240,.1);border:1px solid rgba(255,255,255,.18);font-size:.95rem;color:#F0E6D4}
+      .om-wrap .om-rv-count b{font-family:'Cormorant Garamond',Georgia,serif !important;font-weight:600;font-size:1.7rem;line-height:1;color:#E8C98A}
+      .om-rv-form{display:grid;gap:14px}
       .om-days{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-      .om-days button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:76px;border:1px solid rgba(217,178,106,.5);background:transparent;color:#F7F0E3;font:inherit;font-weight:700;font-size:1.5rem;cursor:pointer;transition:background .2s,color .2s}
-      .om-days button small{font-size:.7rem;letter-spacing:.24em;color:#D9B26A}
-      .om-days button[aria-checked="true"]{background:#D9B26A;color:#120B07}.om-days button[aria-checked="true"] small{color:#120B07}
-      .om-qty{display:grid;grid-template-columns:56px 1fr 56px;align-items:center;border:1px solid rgba(217,178,106,.5)}
-      .om-qty button{height:56px;border:0;background:transparent;color:#D9B26A;font-size:1.7rem;cursor:pointer}
-      .om-qty output{text-align:center;font-weight:800;font-size:1.4rem;color:#F7F0E3}.om-qty output small{display:block;font-size:.8rem;font-weight:600;color:rgba(239,230,214,.7)}
-      .om-rv-btn{min-height:60px;border:0;background:#C0261B;color:#fff;font:inherit;font-weight:800;font-size:1.15rem;cursor:pointer;transition:background .2s}
-      .om-rv-btn:hover{background:#9E2A1C}.om-rv-btn:disabled{opacity:.7;cursor:wait}
-      .om-rv-ok{display:none;text-align:center;padding:10px 0}
+      .om-days button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:78px;border-radius:18px;border:1px solid rgba(255,255,255,.24);background:rgba(255,250,240,.08);color:#FBF5EA;font:inherit;font-weight:700;font-size:1.45rem;cursor:pointer;transition:background .25s,color .25s,transform .25s,box-shadow .25s}
+      .om-days button:hover{background:rgba(255,250,240,.16);transform:translateY(-2px)}
+      .om-days button small{font-size:.68rem;letter-spacing:.24em;color:#E8C98A}
+      .om-days button[aria-checked="true"]{background:linear-gradient(160deg,#F3DCA4,#C9A158);color:#1A100A;border-color:transparent;box-shadow:0 12px 26px rgba(201,161,88,.35),inset 0 1px 0 rgba(255,255,255,.6)}
+      .om-days button[aria-checked="true"] small{color:#4A3018}
+      .om-qty{display:grid;grid-template-columns:58px 1fr 58px;align-items:center;border-radius:999px;border:1px solid rgba(255,255,255,.24);background:rgba(255,250,240,.08)}
+      .om-qty button{height:58px;border:0;background:transparent;color:#E8C98A;font-size:1.7rem;cursor:pointer;border-radius:999px}
+      .om-qty button:hover{background:rgba(255,250,240,.1)}
+      .om-qty output{text-align:center;font-weight:800;font-size:1.35rem;color:#FBF5EA}.om-qty output small{display:block;font-size:.78rem;font-weight:600;color:rgba(240,230,212,.75)}
+      .om-rv-btn{display:flex;align-items:center;justify-content:center;gap:12px;min-height:62px;border:0;border-radius:999px;background:linear-gradient(160deg,#F3DCA4 0%,#D9B26A 45%,#B8893F 100%);color:#1A100A;font:inherit;font-weight:800;font-size:1.12rem;letter-spacing:.02em;cursor:pointer;box-shadow:0 16px 34px rgba(185,137,63,.4),inset 0 1px 0 rgba(255,255,255,.6);transition:transform .25s,box-shadow .25s}
+      .om-rv-btn:hover{transform:translateY(-2px);box-shadow:0 22px 40px rgba(185,137,63,.5),inset 0 1px 0 rgba(255,255,255,.6)}
+      .om-rv-btn svg{width:22px;height:22px}
+      .om-rv-btn:disabled{opacity:.7;cursor:wait;transform:none}
+      .om-rv-ok{display:none;position:relative;text-align:center;padding:26px 22px 22px;border-radius:18px;background:linear-gradient(160deg,rgba(255,250,240,.2),rgba(255,250,240,.06));border:1px solid rgba(255,255,255,.28)}
+      .om-rv-ok::before,.om-rv-ok::after{content:"";position:absolute;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:rgba(18,11,7,.7)}
+      .om-rv-ok::before{left:-12px}.om-rv-ok::after{right:-12px}
       .om-rsvp.is-done .om-rv-form{display:none}.om-rsvp.is-done .om-rv-ok{display:block}
-      .om-rv-ok small{display:block;font-weight:700;font-size:.8rem;letter-spacing:.24em;text-transform:uppercase;color:#D9B26A}
-      .om-wrap .om-rv-ok b{display:block;margin:8px 0;font-family:'Cormorant Garamond',Georgia,serif !important;font-weight:600;font-size:clamp(2.4rem,5vw,3.4rem);line-height:1.05;color:#F7F0E3}
+      .om-rv-ok small{display:block;font-weight:700;font-size:.76rem;letter-spacing:.26em;text-transform:uppercase;color:#E8C98A}
+      .om-wrap .om-rv-ok b{display:block;margin:10px 0;padding:10px 0;border-top:1px dashed rgba(255,255,255,.3);border-bottom:1px dashed rgba(255,255,255,.3);font-family:'Cormorant Garamond',Georgia,serif !important;font-weight:600;font-size:clamp(2.4rem,5vw,3.4rem);line-height:1.05;color:#FBF5EA}
       .om-wrap .om-rv-ok b span{display:block;font-family:'Cormorant Garamond',Georgia,serif !important;font-weight:600}
       .om-wrap .om-rv-ok b.multi{font-size:clamp(1.9rem,3.4vw,2.4rem)}
-      .om-wrap .om-rv-ok b span i{font-family:'Cormorant Garamond',Georgia,serif !important;font-style:italic;font-weight:500;color:#D9B26A}
-      .om-rv-ok>span{font-size:1.05rem;color:#E4D8C3}
-      .om-rv-err{margin:12px 0 0;color:#F2A39B;font-weight:700}
-      @media (max-width:860px){.om-rsvp{grid-template-columns:1fr}}
+      .om-wrap .om-rv-ok b span i{font-family:'Cormorant Garamond',Georgia,serif !important;font-style:italic;font-weight:500;color:#E8C98A}
+      .om-rv-ok>span{font-size:1.02rem;color:#F0E6D4}
+      .om-rv-err{margin:12px 0 0;color:#FFC2B8;font-weight:700}
+      @media (max-width:860px){.om-glass{grid-template-columns:1fr}}
+      @media (prefers-reduced-motion:reduce){.om-rsvp>.staff{animation:none}}
+      @supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){.om-glass{background:rgba(40,26,16,.82)}}
       .om-car{position:relative;margin-top:clamp(50px,7vw,90px);overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
       .om-track{display:flex;align-items:center;gap:22px;width:max-content;margin:0;padding:20px 0 26px;list-style:none;animation:omcar 70s linear infinite}
       .om-car:hover .om-track,.om-car:focus-within .om-track{animation-play-state:paused}
@@ -1155,60 +1169,50 @@
           <figcaption>Dale play para ver a la orquesta</figcaption>
         </figure>
       </div>
-      <div class="om-rsvp" id="omRsvp" data-reveal>
+      <div class="om-rsvp" id="omRsvp" data-reveal><div class="bg" aria-hidden="true"></div><svg class="staff" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2"><path d="M0 60 C 300 20, 600 120, 900 50 S 1150 80, 1200 60"/><path d="M0 82 C 300 42, 600 142, 900 72 S 1150 102, 1200 82"/><path d="M0 104 C 300 64, 600 164, 900 94 S 1150 124, 1200 104"/><path d="M0 126 C 300 86, 600 186, 900 116 S 1150 146, 1200 126"/><path d="M0 148 C 300 108, 600 208, 900 138 S 1150 168, 1200 148"/></g><g fill="currentColor"><ellipse cx="180" cy="86" rx="11" ry="8" transform="rotate(-20 180 86)"/><path d="M190 84v-58" stroke="currentColor" stroke-width="2"/><ellipse cx="420" cy="128" rx="11" ry="8" transform="rotate(-20 420 128)"/><ellipse cx="470" cy="112" rx="11" ry="8" transform="rotate(-20 470 112)"/><path d="M430 126v-56M480 110v-56M430 70l50-16" stroke="currentColor" stroke-width="2"/><ellipse cx="760" cy="96" rx="11" ry="8" transform="rotate(-20 760 96)"/><path d="M770 94v-58c10 8 22 14 18 30" stroke="currentColor" stroke-width="2" fill="none"/><ellipse cx="1010" cy="118" rx="11" ry="8" transform="rotate(-20 1010 118)"/><path d="M1020 116v-56" stroke="currentColor" stroke-width="2"/></g></svg><div class="om-glass">
         <div class="om-rv-l">
           <span class="om-kick">Confirma tu asistencia</span>
           <h3>¿Nos acompañas al concierto?</h3>
-          <p>Elige el día, cuántas personas vienen y recibe tu número de asistente.</p>
-          <div class="om-rv-count"><span><b id="omT18">0</b> confirmados el viernes 18</span><span><b id="omT19">0</b> confirmados el sábado 19</span></div>
+          <p>Dinos cuántas personas vienen y recibe tu número de asistente. Viernes 18 y sábado 19 · 7:30 p.m. · Parque Central.</p>
+          <div class="om-rv-count"><span><b id="omTot">0</b> <em id="omTotTxt">personas han confirmado</em></span></div>
         </div>
         <div class="om-rv-r">
           <div class="om-rv-form">
-            <div class="om-days" role="radiogroup" aria-label="Día del concierto">
-              <button type="button" role="radio" aria-checked="true" data-d="18"><small>VIE</small>18</button>
-              <button type="button" role="radio" aria-checked="false" data-d="19"><small>SÁB</small>19</button>
-              <button type="button" role="radio" aria-checked="false" data-d="ambos"><small>LOS</small>2 días</button>
-            </div>
             <div class="om-qty" role="group" aria-label="Número de personas">
               <button type="button" id="omMenos" aria-label="Una persona menos">−</button>
               <output id="omPers" aria-live="polite">1<small>persona</small></output>
               <button type="button" id="omMas" aria-label="Una persona más">+</button>
             </div>
-            <button type="button" class="om-rv-btn" id="omRvBtn">Confirmar asistencia</button>
+            <button type="button" class="om-rv-btn" id="omRvBtn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 17.5V6.2l11-2.7v11.2"/><circle cx="6.5" cy="17.5" r="2.8"/><circle cx="17.5" cy="14.7" r="2.8"/><path d="M9 6.2l11-2.7v3L9 9.2z"/></svg><span>Confirmar asistencia</span></button>
           </div>
           <div class="om-rv-ok" aria-live="polite"><small>Tu número de asistente</small><b id="omNum">#—</b><span id="omOkTxt"></span></div>
           <p class="om-rv-err" id="omRvErr" hidden></p>
         </div>
-      </div>
+      </div></div>
       <script>
       (function(){
-        var API='/api/registros', KEY='ficc-orquesta-asistencia', T={'18':'Orquesta · Viernes 18','19':'Orquesta · Sábado 19'}, DN={'18':'viernes 18','19':'sábado 19'};
+        var API='/api/registros', KEY='ficc-orquesta-asistencia-v2', TIPO='Orquesta Filarmónica';
         var box=document.getElementById('omRsvp'); if(!box) return;
-        var n=1, d='18', pers=document.getElementById('omPers'), btn=document.getElementById('omRvBtn'), err=document.getElementById('omRvErr');
+        var n=1, pers=document.getElementById('omPers'), btn=document.getElementById('omRvBtn'), err=document.getElementById('omRvErr');
         function fmt(x){ return Number(x).toLocaleString('es-MX'); }
         function pintaN(){ pers.innerHTML=n+'<small>'+(n===1?'persona':'personas')+'</small>'; }
-        function rango(r){ return r.desde&&r.desde!==r.hasta?('#'+fmt(r.desde)+' al #'+fmt(r.hasta)):('#'+fmt(r.hasta)); }
         function listo(g){
           box.classList.add('is-done');
-          var ks=Object.keys(g.r||{});
-          var nb=document.getElementById('omNum'); nb.classList.toggle('multi',ks.length>1); nb.innerHTML=ks.map(function(k){ return '<span>'+(ks.length>1?'<i>'+DN[k].charAt(0).toUpperCase()+DN[k].slice(1)+':</i> ':'')+rango(g.r[k])+'</span>'; }).join('');
-          document.querySelector('.om-rv-ok small').textContent=(g.p>1||ks.length>1)?'Sus números de asistente':'Tu número de asistente';
-          document.getElementById('omOkTxt').textContent=(g.p>1?'Confirmaste '+g.p+' personas. ':'')+'¡Te esperamos el '+ks.map(function(k){return DN[k];}).join(' y el ')+' a las 7:30 p.m. en el Parque Central!';
+          document.getElementById('omNum').textContent=(g.desde&&g.desde!==g.hasta)?('#'+fmt(g.desde)+' al #'+fmt(g.hasta)):(g.hasta?'#'+fmt(g.hasta):'✓');
+          document.querySelector('.om-rv-ok small').textContent=(g.desde&&g.desde!==g.hasta)?'Sus números de asistente':'Tu número de asistente';
+          document.getElementById('omOkTxt').textContent=(g.p>1?'Confirmaste '+g.p+' personas. ':'')+'¡Te esperamos a las 7:30 p.m. en el Parque Central!';
         }
-        function totales(pt){ pt=pt||{}; document.getElementById('omT18').textContent=fmt(pt[T['18']]||0); document.getElementById('omT19').textContent=fmt(pt[T['19']]||0); }
-        box.querySelectorAll('.om-days button').forEach(function(b){ b.onclick=function(){ d=b.dataset.d; box.querySelectorAll('.om-days button').forEach(function(x){ x.setAttribute('aria-checked',String(x===b)); }); }; });
+        function total(t){ t=parseInt(t,10)||0; document.getElementById('omTot').textContent=fmt(t); document.getElementById('omTotTxt').textContent=t===1?'persona ya confirmó':(t===0?'personas han confirmado · ¡sé de los primeros!':'personas ya confirmaron'); }
         document.getElementById('omMenos').onclick=function(){ if(n>1){n--;pintaN();} };
         document.getElementById('omMas').onclick=function(){ if(n<20){n++;pintaN();} };
-        try{ var g=JSON.parse(localStorage.getItem(KEY)||'null'); if(g&&g.r) listo(g); }catch(e){}
-        function cargar(){ fetch(API,{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(x){ if(x) totales(x.porTipo); }).catch(function(){}); }
-        cargar();
-        function post(k){ return fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tipo:T[k],personas:n})}).then(function(r){ return r.json().catch(function(){return {};}).then(function(x){ if(!r.ok) throw new Error(x.error||'error'); return x; }); }); }
+        try{ var g=JSON.parse(localStorage.getItem(KEY)||'null'); if(g&&g.hasta) listo(g); }catch(e){}
+        fetch(API,{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(x){ if(x) total((x.porTipo||{})[TIPO]); }).catch(function(){});
         btn.onclick=function(){
-          btn.disabled=true; btn.textContent='Registrando…'; err.hidden=true;
-          var ks=d==='ambos'?['18','19']:[d], out={r:{},p:n}, chain=Promise.resolve();
-          ks.forEach(function(k){ chain=chain.then(function(){ return post(k).then(function(x){ out.r[k]={desde:x.desde,hasta:x.hasta||x.numero}; }); }); });
-          chain.then(function(){ try{ localStorage.setItem(KEY,JSON.stringify(out)); }catch(e){} listo(out); setTimeout(cargar,1500); })
-            .catch(function(){ if(Object.keys(out.r).length){ listo(out); return; } err.textContent='No se pudo registrar en este momento. Intenta de nuevo en unos minutos.'; err.hidden=false; btn.disabled=false; btn.textContent='Confirmar asistencia'; });
+          btn.disabled=true; btn.querySelector('span').textContent='Registrando…'; err.hidden=true;
+          fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tipo:TIPO,personas:n})})
+            .then(function(r){ return r.json().catch(function(){return {};}).then(function(x){ if(!r.ok) throw new Error(x.error||'error'); return x; }); })
+            .then(function(x){ var g={desde:x.desde,hasta:x.hasta||x.numero,p:n}; try{ localStorage.setItem(KEY,JSON.stringify(g)); }catch(e){} listo(g); if(x.total) total(x.total); })
+            .catch(function(){ err.textContent='No se pudo registrar en este momento. Intenta de nuevo en unos minutos.'; err.hidden=false; btn.disabled=false; btn.querySelector('span').textContent='Confirmar asistencia'; });
         };
       })();
       </script>

@@ -18,6 +18,7 @@ const TIPOS = {
   'Patrocinador': 'patrocinador',
   'Torneo de Ajedrez': 'ajedrez',
   'Encuentro Marimbístico': 'marimba',
+  'Orquesta Filarmónica': 'orquesta',
   'Orquesta · Viernes 18': 'orquesta-18',
   'Orquesta · Sábado 19': 'orquesta-19',
 };
