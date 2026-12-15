@@ -46,7 +46,16 @@ export default async function handler(req, res) {
     if (!img && kvReady()) {
       try {
         const st = await kv(['GET', KS]);
-        if (st) return res.status(200).json(JSON.parse(st));
+        if (st) {
+          const o = JSON.parse(st);
+          // agregado único: letrero de la Orquesta en la vista del escenario
+          const esc = (o.views || []).find(v => v.id === 'v2');
+          if (esc && !(esc.items || []).some(i => i.id === 'orqletr')) {
+            (esc.items = esc.items || []).push({ type: 'text', title: 'Orquesta Filarmónica', sub: 'Marina · Vie 18 y Sáb 19 · 7:30 PM', style: 'oro', size: 1.2, id: 'orqletr', dir: [-0.4732, 0.1874, 0.8608], yaw: 0, tilt: 0, anchored: false, roll: 0 });
+            try { await kv(['SET', KS, JSON.stringify(o)]); } catch { /* se reintenta */ }
+          }
+          return res.status(200).json(o);
+        }
       } catch { /* se intenta en Blob */ }
     }
     if (img) {
