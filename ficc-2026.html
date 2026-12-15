@@ -1260,6 +1260,10 @@
       .em-artist{padding:16px 18px;border-radius:16px;background:linear-gradient(135deg,rgba(255,255,255,.1),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.14)}
       .em-artist span{display:block;font-weight:800;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:#E3B45C}
       .em-artist b{display:block;margin-top:4px;font-weight:800;font-size:1.4rem;line-height:1.05;color:#fff}
+      .em-media{display:flex;flex-direction:column;align-items:center;gap:12px}
+      .em-video{display:block;width:100%;max-width:400px;aspect-ratio:478/850;height:auto;border-radius:18px;background:#000;box-shadow:0 24px 60px rgba(0,0,0,.45);border:1px solid rgba(227,180,92,.35)}
+      .em-poster-link{display:inline-flex;padding:10px 20px;border-radius:999px;font-weight:800;font-size:.95rem;color:#E3B45C;border:1px solid rgba(227,180,92,.5);text-decoration:none}
+      .em-poster-link:hover{background:rgba(227,180,92,.12)}
       .em-poster{display:block;border-radius:18px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45);border:1px solid rgba(227,180,92,.35)}
       .em-poster img{display:block;width:100%;height:auto}
       .em-days{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:clamp(36px,5vw,56px)}
@@ -1314,7 +1318,7 @@
           <span><small>Clases magistrales</small> 9:30 a.m.</span>
           <span><small>Conciertos de gala</small> 5:00 p.m.</span>
         </div>
-        <p class="em-place"><b>Salón de los Presidentes</b> del H. Ayuntamiento Municipal de Cacahoatán</p>
+        <p class="em-place"><b>“Sala de Presidentes”</b> del H. Ayuntamiento Municipal de Cacahoatán</p>
         <div class="em-artists">
           <div class="em-artist"><span>Colombia</span><b>Natalia Escobar</b></div>
           <div class="em-artist"><span>Guatemala</span><b>Blanca Delgado</b></div>
@@ -1322,9 +1326,13 @@
           <div class="em-artist"><span>Estados Unidos</span><b>Scotty Horey</b></div>
         </div>
       </div>
-      <a class="em-poster" href="/assets/ficc/encuentro-marimbistico.jpg" data-lightbox data-caption="2.º Encuentro Internacional de Marimbistas de la Frontera Sur · 21 y 22 de diciembre" data-reveal>
-        <img src="/assets/ficc/encuentro-marimbistico.jpg" width="1035" height="1600" loading="lazy" alt="Cartel del 2.º Encuentro Internacional de Marimbistas de la Frontera Sur, Cacahoatán, Chiapas: 21 y 22 de diciembre de 2026, clases magistrales 9:30 h y conciertos de gala 17:00 h en la Sala de Presidentes del H. Ayuntamiento. Con Scotty Horey (EE. UU.), Blanca Delgado (Guatemala), Eduardo Franco (México) y Natalia Escobar (Colombia).">
-      </a>
+      <div class="em-media" data-reveal>
+        <video class="em-video" controls playsinline preload="metadata" poster="/assets/ficc/encuentro-marimbistas-video-poster.jpg" width="478" height="850">
+          <source src="/assets/ficc/encuentro-marimbistas-video.mp4" type="video/mp4">
+        </video>
+        <a class="em-poster-link" href="/assets/ficc/encuentro-marimbistico.jpg" data-lightbox data-caption="2.º Encuentro Internacional de Marimbistas de la Frontera Sur · 21 y 22 de diciembre">Ver cartel oficial</a>
+        <a class="em-poster-link" href="/assets/ficc/encuentro-marimbistas-compartir.jpg" data-lightbox data-caption="Comparte: 2.º Encuentro Internacional de Marimbistas de la Frontera Sur">Flyer para compartir</a>
+      </div>
     </div>
     <div class="em-rsvp" id="emRsvp" data-reveal>
       <div>
@@ -1403,7 +1411,7 @@
         </ol>
       </article>
     </div>
-    <p class="em-note">Todas las actividades del Encuentro son en el Salón de los Presidentes.</p>
+    <p class="em-note">Todas las actividades del Encuentro son en la “Sala de Presidentes” del H. Ayuntamiento.</p>
     </div>
   </section>
 
