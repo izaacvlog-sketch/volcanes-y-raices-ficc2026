@@ -1210,7 +1210,7 @@
         document.getElementById('omMas').onclick=function(){ if(n<20){n++;pintaN();} };
         try{ var g=JSON.parse(localStorage.getItem(KEY)||'null'); if(g&&g.hasta) listo(g); }catch(e){}
         fetch(API,{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(x){ if(x) total((x.porTipo||{})[TIPO]); }).catch(function(){});
-        var tono=new Audio('/assets/ficc/orquesta-confirmacion.m4a'); tono.preload='auto'; tono.volume=.9;
+        var tono=new Audio('/assets/ficc/orquesta-confirmacion-5s.m4a'); tono.preload='auto'; tono.volume=.9;
         btn.onclick=function(){
           try{ tono.load(); }catch(e){}
           btn.disabled=true; btn.querySelector('span').textContent='Registrando…'; err.hidden=true;
