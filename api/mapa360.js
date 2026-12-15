@@ -66,7 +66,10 @@ export default async function handler(req, res) {
     try {
       const r = await get(STATE_PATH, { access: BLOB_ACCESS, useCache: false });
       if (!r) throw new Error('none');
-      return res.status(200).json(JSON.parse(await new Response(r.stream).text()));
+      const txt = await new Response(r.stream).text();
+      // copia de una sola vez a Redis para no depender de Blob
+      if (kvReady()) { try { await kv(['SET', KS, txt, 'NX']); } catch { /* sin copia */ } }
+      return res.status(200).json(JSON.parse(txt));
     } catch {
       return res.status(404).json({ error: 'Todavía no se ha guardado el mapa desde la página' });
     }
