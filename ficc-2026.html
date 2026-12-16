@@ -1176,7 +1176,7 @@
         <div class="om-rv-l">
           <span class="om-kick">Confirma tu asistencia</span>
           <h3>¿Nos acompañas al concierto?</h3>
-          <p>Dinos cuántas personas vienen y recibe tu número de asistente. Viernes 18 y sábado 19 · 7:30 p.m. · Parque Central.</p>
+          <p>Dinos cuántas personas vienen. Viernes 18 y sábado 19 · 7:30 p.m. · Parque Central.</p>
           <div class="om-rv-count"><span><b id="omTot">0</b> <em id="omTotTxt">personas han confirmado</em></span></div>
         </div>
         <div class="om-rv-r">
@@ -1188,7 +1188,7 @@
             </div>
             <button type="button" class="om-rv-btn" id="omRvBtn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 17.5V6.2l11-2.7v11.2"/><circle cx="6.5" cy="17.5" r="2.8"/><circle cx="17.5" cy="14.7" r="2.8"/><path d="M9 6.2l11-2.7v3L9 9.2z"/></svg><span>Confirmar asistencia</span></button>
           </div>
-          <div class="om-rv-ok" aria-live="polite"><small>Tu número de asistente</small><b id="omNum">#—</b><span id="omOkTxt"></span></div>
+          <div class="om-rv-ok" aria-live="polite"><small>Asistencia confirmada</small><b class="multi">¡Gracias por acompañarnos!</b><span id="omOkTxt"></span></div>
           <p class="om-rv-err" id="omRvErr" hidden></p>
         </div>
       </div></div>
@@ -1201,8 +1201,6 @@
         function pintaN(){ pers.innerHTML=n+'<small>'+(n===1?'persona':'personas')+'</small>'; }
         function listo(g){
           box.classList.add('is-done');
-          document.getElementById('omNum').textContent=(g.desde&&g.desde!==g.hasta)?('#'+fmt(g.desde)+' al #'+fmt(g.hasta)):(g.hasta?'#'+fmt(g.hasta):'✓');
-          document.querySelector('.om-rv-ok small').textContent=(g.desde&&g.desde!==g.hasta)?'Sus números de asistente':'Tu número de asistente';
           document.getElementById('omOkTxt').textContent=(g.p>1?'Confirmaste '+g.p+' personas. ':'')+'¡Te esperamos a las 7:30 p.m. en el Parque Central!';
         }
         function total(t){ t=parseInt(t,10)||0; document.getElementById('omTot').textContent=fmt(t); document.getElementById('omTotTxt').textContent=t===1?'persona ya confirmó':(t===0?'personas han confirmado · ¡sé de los primeros!':'personas ya confirmaron'); }
@@ -1300,8 +1298,16 @@
       .em-btn:focus-visible,.em-qty button:focus-visible{outline:2px solid #fff;outline-offset:3px}
       .em-ok{display:none;text-align:center;padding:6px 10px}
       .em-ok small{display:block;font-weight:800;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:#172060}
-      .em-ok b{display:block;font-weight:800;font-size:clamp(2.2rem,6vw,3rem);line-height:1.05;color:#fff;font-variant-numeric:lining-nums}
-      .em-ok span{display:block;font-size:.95rem;color:rgba(230,236,255,.8)}
+      .em-ok b{display:block;margin:4px 0 6px;font-weight:800;font-size:clamp(1.8rem,4.6vw,2.5rem);line-height:1.08;color:#fff}
+      .em-xilo{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;height:96px;margin:0 auto 14px;max-width:300px}
+      .em-xilo::before,.em-xilo::after{content:"";position:absolute;left:4%;right:4%;height:6px;border-radius:3px;background:#172060}
+      .em-xilo::before{top:30%;transform:rotate(-3deg)}.em-xilo::after{bottom:30%;transform:rotate(3deg)}
+      .em-xilo i{position:relative;z-index:1;width:24px;border-radius:6px;background:linear-gradient(180deg,#FFD23F,#F5B800);box-shadow:inset 0 -3px 0 rgba(23,32,96,.25),0 4px 10px rgba(10,20,70,.25);animation:emOla 1.6s ease-in-out infinite}
+      .em-xilo i:nth-child(even){background:linear-gradient(180deg,#fff,#E6ECFF)}
+      .em-xilo i:nth-child(1){height:92px;animation-delay:0s}.em-xilo i:nth-child(2){height:86px;animation-delay:.1s}.em-xilo i:nth-child(3){height:80px;animation-delay:.2s}.em-xilo i:nth-child(4){height:74px;animation-delay:.3s}.em-xilo i:nth-child(5){height:68px;animation-delay:.4s}.em-xilo i:nth-child(6){height:62px;animation-delay:.5s}.em-xilo i:nth-child(7){height:56px;animation-delay:.6s}.em-xilo i:nth-child(8){height:50px;animation-delay:.7s}.em-xilo i:nth-child(9){height:44px;animation-delay:.8s}
+      @keyframes emOla{0%,60%,100%{transform:translateY(0)}20%{transform:translateY(-14px) scaleY(1.04);filter:brightness(1.12)}40%{transform:translateY(3px)}}
+      @media (prefers-reduced-motion:reduce){.em-xilo i{animation:none}}
+      .em-ok span{display:block;font-size:1.02rem;color:#fff}
       .em-rsvp.is-done .em-form{display:none}.em-rsvp.is-done .em-ok{display:block}
       .em-err{grid-column:1/-1;margin:0;font-weight:600;color:#FFB4A8}
       @media (max-width:760px){.em-rsvp{grid-template-columns:1fr;padding:22px 20px}.em-form{justify-content:flex-start}}
@@ -1337,7 +1343,7 @@
     <div class="em-rsvp" id="emRsvp" data-reveal>
       <div>
         <h3>¿Vienes al Encuentro?</h3>
-        <p>Confirma tu asistencia y recibe tu número de asistente.</p>
+        <p>Confirma tu asistencia y acompáñanos en el Encuentro.</p>
         <div class="em-count" id="emCount"><b id="emTotal">0</b><span>personas han confirmado · ¡sé de los primeros!</span></div>
       </div>
       <div>
@@ -1349,7 +1355,7 @@
           </div>
           <button type="button" class="em-btn" id="emBtn">Confirmar asistencia</button>
         </div>
-        <div class="em-ok" aria-live="polite"><small>Tu número de asistente</small><b id="emNum">#—</b><span id="emOkTxt">¡Te esperamos el 21 y 22 de diciembre!</span></div>
+        <div class="em-ok" aria-live="polite"><div class="em-xilo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><small>Asistencia confirmada</small><b>¡Gracias por acompañarnos!</b><span id="emOkTxt">¡Te esperamos el 21 y 22 de diciembre!</span></div>
       </div>
       <p class="em-err" id="emErr" hidden></p>
     </div>
@@ -1361,7 +1367,7 @@
       function fmt(x){ return Number(x).toLocaleString('es-MX'); }
       function pintaN(){ pers.innerHTML=n+'<small>'+(n===1?'persona':'personas')+'</small>'; }
       function total(t){ t=parseInt(t,10)||0; document.getElementById('emTotal').textContent=fmt(t); document.querySelector('#emCount span').textContent=t===0?'personas han confirmado · ¡sé de los primeros!':(t===1?'persona ya confirmó su asistencia':'personas ya confirmaron su asistencia'); }
-      function listo(num,p,de){ box.classList.add('is-done'); document.getElementById('emNum').textContent=num?((de&&de!==num)?('#'+fmt(de)+' al #'+fmt(num)):('#'+fmt(num))):'✓'; document.querySelector('.em-ok small').textContent=(de&&de!==num)?'Sus números de asistente':'Tu número de asistente'; document.getElementById('emOkTxt').textContent=(p>1?'Confirmaste '+p+' personas. ':'')+'¡Te esperamos el 21 y 22 de diciembre!'; }
+      function listo(num,p,de){ box.classList.add('is-done'); document.getElementById('emOkTxt').textContent=(p>1?'Confirmaste '+p+' personas. ':'')+'¡Te esperamos el 21 y 22 de diciembre!'; }
       document.getElementById('emMenos').onclick=function(){ if(n>1){n--;pintaN();} };
       document.getElementById('emMas').onclick=function(){ if(n<20){n++;pintaN();} };
       try{ var g=JSON.parse(localStorage.getItem(KEY)||'null'); if(g) listo(g.numero,g.personas,g.desde); }catch(e){}
