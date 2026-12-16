@@ -47,6 +47,7 @@
   </div>
 </nav>
 
+<script>window.ficcReg=function(force){var w=window;if(force||!w.__regP||Date.now()-w.__regT>110000){w.__regT=Date.now();w.__regP=fetch('/api/registros').then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});}return w.__regP;};</script>
 <section class="ficc ficc-top" id="festival" aria-labelledby="ficc-title">
   <div class="wrap">
     <div class="ficc-head" data-reveal>
@@ -1165,7 +1166,7 @@
           </div>
         </div>
         <figure class="om-media" data-reveal>
-          <video id="omVideo" controls playsinline preload="metadata" poster="/assets/ficc/orquesta-marina-poster.jpg" width="864" height="1080" aria-label="Video de la Orquesta Filarmónica de la Marina">
+          <video id="omVideo" controls playsinline preload="none" poster="/assets/ficc/orquesta-marina-poster.jpg" width="864" height="1080" aria-label="Video de la Orquesta Filarmónica de la Marina">
             <source src="/assets/ficc/orquesta-marina-v2.mp4" type="video/mp4">
           </video>
           <svg class="om-anchor" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="10" r="5"/><path d="M32 15v40"/><path d="M22 24h20"/><path d="M10 38c2 10 11 17 22 17s20-7 22-17"/><path d="M6 42l4-4 4 4M50 42l4-4 4 4"/></g></svg>
@@ -1207,7 +1208,7 @@
         document.getElementById('omMenos').onclick=function(){ if(n>1){n--;pintaN();} };
         document.getElementById('omMas').onclick=function(){ if(n<20){n++;pintaN();} };
         try{ var g=JSON.parse(localStorage.getItem(KEY)||'null'); if(g&&g.hasta) listo(g); }catch(e){}
-        fetch(API,{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(x){ if(x) total((x.porTipo||{})[TIPO]); }).catch(function(){});
+        ficcReg().then(function(x){ if(x) total((x.porTipo||{})[TIPO]); }).catch(function(){});
         var tono=new Audio('/assets/ficc/orquesta-confirmacion-5s.m4a'); tono.preload='auto'; tono.volume=.9;
         btn.onclick=function(){
           try{ tono.load(); }catch(e){}
@@ -1333,7 +1334,7 @@
         </div>
       </div>
       <div class="em-media" data-reveal>
-        <video class="em-video" controls playsinline preload="metadata" poster="/assets/ficc/encuentro-marimbistas-video-poster.jpg" width="478" height="850">
+        <video class="em-video" controls playsinline preload="none" poster="/assets/ficc/encuentro-marimbistas-video-poster.jpg" width="478" height="850">
           <source src="/assets/ficc/encuentro-marimbistas-video.mp4" type="video/mp4">
         </video>
         <a class="em-poster-link" href="/assets/ficc/encuentro-marimbistico.jpg" data-lightbox data-caption="2.º Encuentro Internacional de Marimbistas de la Frontera Sur · 21 y 22 de diciembre">Ver cartel oficial</a>
@@ -1371,7 +1372,7 @@
       document.getElementById('emMenos').onclick=function(){ if(n>1){n--;pintaN();} };
       document.getElementById('emMas').onclick=function(){ if(n<20){n++;pintaN();} };
       try{ var g=JSON.parse(localStorage.getItem(KEY)||'null'); if(g) listo(g.numero,g.personas,g.desde); }catch(e){}
-      fetch(API,{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){ if(d) total((d.porTipo||{})[TIPO]); }).catch(function(){});
+      ficcReg().then(function(d){ if(d) total((d.porTipo||{})[TIPO]); }).catch(function(){});
       btn.onclick=function(){
         btn.disabled=true; btn.textContent='Registrando…'; err.hidden=true;
         fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tipo:TIPO,personas:n})})
@@ -1846,7 +1847,7 @@
     }
   }
   var datos=null;
-  function cargar(){ fetch(API,{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){ if(d){datos=d; pintar(d);} }).catch(function(){}); }
+  function cargar(){ ficcReg().then(function(d){ if(d){datos=d; pintar(d);} }).catch(function(){}); }
   function sumar(tipo,personas){
     if(datos){ datos.asistentes+=personas; datos.registros+=1; datos.porTipo=datos.porTipo||{}; datos.porTipo[tipo]=(datos.porTipo[tipo]||0)+personas; }
     else datos={registros:1,asistentes:personas,porTipo:(function(o){o[tipo]=personas;return o;})({})};
@@ -1867,7 +1868,7 @@
     return {tipo:(t&&t.value)||'Visitante', personas:Math.max(1,Math.min(200,parseInt(p&&p.value,10)||1))};
   });
   vigilar('azSuccess',function(){ return {tipo:'Torneo de Ajedrez',personas:1}; });
-  cargar(); setInterval(cargar,60000);
+  cargar(); setInterval(function(){ if(!document.hidden) cargar(); },120000);
 })();
 </script>
 <style id="ficc-asist">

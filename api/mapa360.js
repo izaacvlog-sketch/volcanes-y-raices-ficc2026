@@ -46,7 +46,7 @@ export default async function handler(req, res) {
     if (!img && kvReady()) {
       try {
         const st = await kv(['GET', KS]);
-        if (st) return res.status(200).json(JSON.parse(st));
+        if (st) { res.setHeader('Cache-Control', 'public, s-maxage=30, stale-while-revalidate=120'); return res.status(200).json(JSON.parse(st)); }
       } catch { /* se intenta en Blob */ }
     }
     if (img) {
