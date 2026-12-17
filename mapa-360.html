@@ -119,9 +119,29 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
 .vh.mv{width:56px;height:56px;margin:-28px 0 0 -28px;cursor:move}
 .vh.mv::after{inset:6px;background:rgba(33,21,15,.85);border-color:var(--oro)}
 .vh.mv::before{content:"✥";position:absolute;inset:0;display:grid;place-items:center;color:var(--oro);font-size:26px;z-index:1;pointer-events:none}
+.zfine{display:flex;gap:6px;align-items:center;margin:4px 0 8px;flex-wrap:wrap}.zfine .btn{padding:6px 12px}.zfine .btn[aria-pressed="true"]{background:var(--oro);border-color:var(--oro);color:var(--coffee)}
+.zrotr{display:flex;gap:10px;align-items:center;margin:8px 0}.zrotr input{flex:1;accent-color:var(--oro)}.zrotr b{min-width:52px;text-align:right;font-variant-numeric:tabular-nums}
 .mvpad{display:grid;grid-template-columns:repeat(3,44px);gap:6px;justify-content:start;align-items:center}
 .mvpad .btn{width:44px;height:44px;padding:0;justify-content:center;font-size:1.1rem}
 .fsbar{position:absolute;top:12px;right:12px;z-index:5;display:flex;gap:8px}
+/* barra flotante del editor: todo a la mano sobre la foto, sin bajar al panel */
+.etool{position:absolute;left:10px;top:10px;right:150px;z-index:6;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px;cursor:default}
+.etool::-webkit-scrollbar{display:none}
+.etool>*{flex:none;font:600 .8rem/1 inherit;font-family:inherit;color:#fff;background:rgba(20,10,5,.48);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:9px 13px;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);white-space:nowrap;touch-action:manipulation}
+.etool>*:active{transform:scale(.96)}
+.etool>[aria-expanded="true"]{background:rgba(217,174,94,.9);color:#2a150b;border-color:transparent}
+.etool .sv{background:rgba(217,174,94,.92);color:#2a150b;border-color:transparent}
+.epop{position:absolute;left:10px;top:54px;z-index:6;width:min(300px,calc(100% - 20px));background:rgba(20,10,5,.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px;color:#fff;cursor:default}
+.epop .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.epop label{font-size:.72rem;opacity:.85;display:flex;flex-direction:column;gap:4px}
+.epop input{font:inherit;font-size:.95rem;color:#fff;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:8px 10px;width:100%;box-sizing:border-box}
+.epop button{font:inherit;font-weight:600;font-size:.85rem;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:9px 12px;cursor:pointer;text-align:left}
+.epop button.pri{background:rgba(217,174,94,.92);color:#2a150b;border-color:transparent;text-align:center}
+.app.editing .zcard{background:rgba(20,10,5,.66);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-color:rgba(255,255,255,.2);width:min(290px,calc(100% - 24px));padding:12px;max-height:calc(100% - 86px)}
+.app.editing .qbar{background:rgba(20,10,5,.66);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.app.editing .drawbar{background:rgba(20,10,5,.7);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+@media (max-width:600px){.etool{right:10px;top:58px}.epop{top:104px}.app.editing .zcard{left:8px;right:8px;width:auto;top:auto;bottom:8px;max-height:min(46%,330px);padding:10px 12px;gap:6px}.app.editing .zcard p{display:none}}
+
 .fsbar .btn{background:rgba(33,21,15,.85);backdrop-filter:blur(6px);min-height:44px}
 .app.full .stage{position:fixed;inset:0;height:100dvh;max-height:none;min-height:0;border-radius:0;border:0;z-index:50}
 .app.full .panel{position:fixed;top:12px;right:12px;bottom:12px;width:min(360px,calc(100% - 24px));overflow-y:auto;z-index:60;background:var(--coffee-2);border:1px solid var(--line);border-radius:18px;padding:12px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
@@ -178,6 +198,26 @@ html.embed,html.embed body{height:auto}
         <button class="btn" id="dUndo">Deshacer punto</button>
         <button class="btn primary" id="dDone">Cerrar zona</button>
         <button class="btn" id="dCancel">Cancelar</button>
+      </div>
+      <div class="etool" id="etool" hidden role="toolbar" aria-label="Herramientas de edición">
+        <button type="button" data-act="save" class="sv" hidden>Guardar</button>
+        <button type="button" data-act="zone">✎ Zona</button>
+        <button type="button" data-pop="epopBlk" aria-expanded="false">▦ Espacios</button>
+        <button type="button" data-pop="epopTxt" aria-expanded="false">T Texto</button>
+        <button type="button" data-act="logo">Logo</button>
+        <label for="addImgInput">Imagen</label>
+        <label for="panoInput">Foto 360</label>
+      </div>
+      <div class="epop" id="epopBlk" hidden>
+        <div class="two"><label>Largo (m)<input type="number" id="pbL" min="0.5" max="100" step="0.5" inputmode="decimal"></label><label>Ancho (m)<input type="number" id="pbA" min="0.5" max="100" step="0.5" inputmode="decimal"></label></div>
+        <button type="button" data-proxy="addSpace"></button>
+        <button type="button" data-proxy="addSpace6"></button>
+        <button type="button" data-proxy="addSpace4"></button>
+      </div>
+      <div class="epop" id="epopTxt" hidden>
+        <label>Texto principal<input type="text" id="pnTitle" maxlength="40" placeholder="Ej. Zona de Café"></label>
+        <label>Texto pequeño (opcional)<input type="text" id="pnSub" maxlength="40"></label>
+        <button type="button" class="pri" data-act="text">Agregar texto 3D</button>
       </div>
       <div class="zcard" id="zcard" hidden></div>
       <div class="qbar" id="qbar" hidden>
@@ -282,6 +322,7 @@ html.embed,html.embed body{height:auto}
         <h2>Esta vista</h2>
         <label class="field">Nombre de la pestaña<input type="text" id="fView" maxlength="30" placeholder="Ej. Escenario"></label>
         <label class="field">Altura de la cámara al tomar la foto (m)<input type="number" id="fCamH" min="0.5" max="300" step="0.1" inputmode="decimal"></label>
+        <label class="field">Nivel del horizonte (°) · si los espacios se deforman al moverlos<input type="number" id="fHz" min="-10" max="10" step="0.1" inputmode="decimal"></label>
         <label class="btn" for="panoInput">Subir o cambiar foto 360</label>
         <input id="panoInput" type="file" accept="image/jpeg,image/png,image/webp" hidden>
         <p class="note">Cada vista guarda su propia foto, zonas y letreros.</p>
@@ -335,6 +376,7 @@ try {
       (v.zones || []).forEach(z => { const t = m.zones[z.id]; if (t && same(z.pts, t.old)) z.pts = t.new; });
       (v.items || []).forEach(it => { const t = m.items[it.id]; if (t && same(it.dir, t.old)) it.dir = t.new; });
     });
+    state.views.forEach(v => { if (v.pano === '/assets/ficc/360/vista-5.jpg' && v.hz === undefined) v.hz = 1.8; });
     MIG.add.forEach(a => { if (!state.views.some(x => x.id === a.id)) state.views.push(JSON.parse(JSON.stringify(a))); });
   }
 } catch (e) {}
@@ -803,6 +845,7 @@ function renderChrome(){
   $('addBox').hidden = !canEditUI();
   $('setBox').hidden = !canEditUI();
   $('saveBox').hidden = !dirty || !art;
+  try { syncTool(); } catch (e) {}
   if (canEditUI()) {
     $('fWhats').value = state.whatsapp || '';
     const mb = JSON.stringify(state).length / 1048576 + LOGO.length / 1048576;
@@ -823,8 +866,9 @@ function renderChrome(){
   renderList(); renderSel(); renderZoneUI(); drawOverlay(); renderZPins(); syncQbar(); renderHandles(); renderTabs();
   if (canEditUI() && document.activeElement !== $('fView')) $('fView').value = V.name || '';
   if (canEditUI() && document.activeElement !== $('fCamH')) $('fCamH').value = V.camH || 1.7;
+  if (canEditUI() && document.activeElement !== $('fHz')) $('fHz').value = +V.hz || 0;
 }
-function markDirty(){ dirty = true; }
+function markDirty(){ dirty = true; try { const t = $('etool').querySelector('[data-act="save"]'); t.hidden = !art; } catch (e) {} }
 window.addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
 
 function select(id){
@@ -946,20 +990,33 @@ function renderZoneUI(force){
         const row = add('div', 'szrow', null, wrap); add('span', '', lab, row);
         const mi = add('button', 'btn', '−', row), inp = add('input', '', null, row), pl = add('button', 'btn', '+', row);
         mi.type = pl.type = 'button'; mi.setAttribute('aria-label', lab + ' menos 50 cm'); pl.setAttribute('aria-label', lab + ' más 50 cm');
-        inp.type = 'number'; inp.step = '0.1'; inp.min = '0.3'; inp.inputMode = 'decimal'; inp.value = fm(S[key]); inp.setAttribute('aria-label', lab + ' en metros');
+        inp.type = 'number'; inp.step = '0.01'; inp.min = '0.3'; inp.inputMode = 'decimal'; inp.value = fm(S[key]); inp.setAttribute('aria-label', lab + ' en metros');
         const set = val => { const c = groupSize(z); if (!c || !(val >= 0.3)) return; key === 'L' ? resizeGroup(z, val, c.A) : resizeGroup(z, c.L, val); };
-        mi.onclick = () => set(Math.round((S[key] - 0.5) * 10) / 10); pl.onclick = () => set(Math.round((S[key] + 0.5) * 10) / 10);
+        const ST = zFine ? 0.05 : 0.5; mi.onclick = () => set(Math.round((S[key] - ST) * 100) / 100); pl.onclick = () => set(Math.round((S[key] + ST) * 100) / 100);
         inp.onchange = () => set(parseFloat(String(inp.value).replace(',', '.')));
       });
-      add('p', '', 'En metros. Escribe la medida o usa − y + (50 cm por toque).', wrap);
+      add('p', '', 'En metros. Escribe la medida o usa − y + (50 cm por toque; 5 cm en «Fino»).', wrap);
     }
-    add('p', '', 'Mover: arrastra el círculo ✥ del centro, o usa las flechas (50 cm por toque).', wrap);
+    add('p', '', 'Mover: arrastra el círculo ✥ del centro, o usa las flechas. Para ajustar al detalle elige «Fino».', wrap);
+    const fr = add('div', 'zfine', null, wrap); add('span', '', 'Paso:', fr);
+    [['Normal (50 cm · 15°)', false], ['Fino (5 cm · 1°)', true]].forEach(([t, v]) => { const b = add('button', 'btn', t, fr); b.type = 'button'; b.setAttribute('aria-pressed', String(zFine === v)); b.onclick = () => { zFine = v; renderZoneUI(true); }; });
     if (z.grp) {
       const lb = add('label', 'check', null, wrap), cb = add('input', '', null, lb); cb.type = 'checkbox'; cb.checked = moveAll; add('span', '', ' Mover todo el bloque', lb);
       cb.onchange = () => { moveAll = cb.checked; renderHandles(); renderZoneUI(true); };
     }
+    { /* giro libre con barra: gira desde la posición en que estaba al empezar a mover la barra */
+      const rr = add('div', 'zrotr', null, wrap); add('span', '', 'Girar', rr);
+      const rg = add('input', '', null, rr), out = add('b', '', '0°', rr);
+      rg.type = 'range'; rg.min = '-45'; rg.max = '45'; rg.step = '0.5'; rg.value = '0'; rg.setAttribute('aria-label', 'Girar la zona en grados');
+      let snap = null;
+      const start = () => { if (!snap) snap = groupOf(z).map(q => ({ q, pts: q.pts.map(p => p.slice()) })); };
+      rg.addEventListener('pointerdown', start); rg.addEventListener('focus', start);
+      rg.addEventListener('input', () => { start(); const d = parseFloat(rg.value) || 0; out.textContent = (d > 0 ? '+' : '') + d + '°'; rotSnap(snap, d); });
+      rg.addEventListener('change', () => { snap = null; rg.value = '0'; out.textContent = '0°'; });
+    }
     const pad = add('div', 'mvpad', null, wrap);
-    [['⟲', () => rotGroup(z, 15), 'Girar a la izquierda'], ['↑', () => nudge(z, 0, 1), 'Mover hacia el fondo'], ['⟳', () => rotGroup(z, -15), 'Girar a la derecha'],
+    const RS = zFine ? 1 : 15;
+    [['⟲', () => rotGroup(z, RS), 'Girar a la izquierda'], ['↑', () => nudge(z, 0, 1), 'Mover hacia el fondo'], ['⟳', () => rotGroup(z, -RS), 'Girar a la derecha'],
      ['←', () => nudge(z, -1, 0), 'Mover a la izquierda'], ['↓', () => nudge(z, 0, -1), 'Mover hacia acá'], ['→', () => nudge(z, 1, 0), 'Mover a la derecha']]
       .forEach(([t, fn, l]) => { const b = add('button', 'btn', t, pad); b.type = 'button'; b.setAttribute('aria-label', l); b.onclick = fn; });
     const r2 = add('div', 'row', null, wrap);
@@ -993,7 +1050,7 @@ function addBlock(rows, cols){
   const f = new THREE.Vector2(v.x, v.z).normalize(), r = new THREE.Vector2(-f.y, f.x);
   const Lm = blockDims()[0], Am = blockDims()[1];
   const L = Lm * k, A = Am * k, dl = L / rows, da = A / cols;
-  const pt = (a, b) => dirToUV(new THREE.Vector3(cx + r.x * a + f.x * b, -ALT, cz + r.y * a + f.y * b).normalize());
+  const pt = (a, b) => groundToUV([cx + r.x * a + f.x * b, cz + r.y * a + f.y * b]);
   const used = V.zones.map(z => parseInt(z.num, 10)).filter(n => !isNaN(n));
   let n = used.length ? Math.max.apply(null, used) + 1 : 1, last = null; const grp = rows * cols > 1 ? uid() : undefined;
   const name = 'Espacio ' + fm(Am / cols) + ' × ' + fm(Lm / rows) + ' m';
@@ -1131,6 +1188,42 @@ $('sDelete').onclick = () => {
   V.items = V.items.filter(x => x !== it); removeItem(it.id); sel = null; markDirty(); renderChrome();
 };
 
+
+/* ===== barra flotante del editor ===== */
+function closePops(){ document.querySelectorAll('.epop').forEach(p => p.hidden = true); document.querySelectorAll('#etool [data-pop]').forEach(b => b.setAttribute('aria-expanded', 'false')); }
+function syncTool(){
+  const on = canEditUI() && !drawing;
+  $('etool').hidden = !on; if (!on) closePops();
+  $('etool').querySelector('[data-act="save"]').hidden = !dirty || !art;
+  document.querySelector('.app') && document.querySelector('.app').classList.toggle('editing', !!editing);
+}
+$('etool').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.pop) {
+    const p = $(b.dataset.pop), open = p.hidden; closePops();
+    if (open) {
+      p.hidden = false; b.setAttribute('aria-expanded', 'true');
+      if (p.id === 'epopBlk') { $('pbL').value = $('bL').value; $('pbA').value = $('bA').value; p.querySelectorAll('[data-proxy]').forEach(x => x.textContent = $(x.dataset.proxy).textContent); }
+    }
+    return;
+  }
+  closePops();
+  if (b.dataset.act === 'zone') $('addZone').click();
+  else if (b.dataset.act === 'logo') $('addLogo').click();
+  else if (b.dataset.act === 'save') $('saveBtn').click();
+});
+['pbL', 'pbA'].forEach(id => $(id).addEventListener('input', () => {
+  const t = $(id === 'pbL' ? 'bL' : 'bA'); t.value = $(id).value; t.dispatchEvent(new Event('input', { bubbles: true })); t.dispatchEvent(new Event('change', { bubbles: true }));
+  $('epopBlk').querySelectorAll('[data-proxy]').forEach(x => x.textContent = $(x.dataset.proxy).textContent);
+}));
+$('epopBlk').addEventListener('click', e => { const b = e.target.closest('[data-proxy]'); if (!b) return; $(b.dataset.proxy).click(); closePops(); });
+$('epopTxt').querySelector('[data-act="text"]').addEventListener('click', () => {
+  $('nTitle').value = $('pnTitle').value; $('nSub').value = $('pnSub').value;
+  ['nTitle', 'nSub'].forEach(id => $(id).dispatchEvent(new Event('input', { bubbles: true })));
+  $('addText').click(); $('pnTitle').value = ''; $('pnSub').value = ''; closePops();
+});
+new MutationObserver(() => { const t = $('etool').querySelector('[data-act="save"]'); t.textContent = /Guardando/.test($('saveBtn').textContent) ? 'Guardando…' : 'Guardar'; }).observe($('saveBtn'), { childList: true, characterData: true, subtree: true });
+['addImgInput', 'panoInput'].forEach(id => $(id).addEventListener('click', closePops));
 $('saveBtn').onclick = async () => {
   if (!art) return;
   const loose = state.views.reduce((n, v) => n + v.items.filter(i => !i.anchored).length, 0);
@@ -1169,7 +1262,7 @@ function pickItem(e){
 }
 const pointers = new Map(); let pinch = 0, downAt = null, moved = 0, dragItem = null;
 stage.addEventListener('pointerdown', e => {
-  if (e.target.closest && e.target.closest('.drawbar,.zcard,.qbar,.zpin,.hint,.vh,.fsbar')) return;
+  if (e.target.closest && e.target.closest('.drawbar,.zcard,.qbar,.zpin,.hint,.vh,.fsbar,.etool,.epop')) return;
   stage.setPointerCapture(e.pointerId);
   pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
   fly = null;
@@ -1276,22 +1369,32 @@ function switchView(i){
   document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && app.classList.contains('full')) setFull(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && app.classList.contains('full') && !document.fullscreenElement) setFull(false); });
 }
+$('fHz').addEventListener('input', () => { const h = parseFloat(String($('fHz').value).replace(',', '.')); if (!isNaN(h) && Math.abs(h) <= 10) { V.hz = h; markDirty(); $('saveBox').hidden = !art; } });
 $('fCamH').addEventListener('input', () => { const h = parseFloat($('fCamH').value); if (h > 0) { V.camH = h; markDirty(); $('saveBox').hidden = !art; } });
 $('fView').addEventListener('input', () => { V.name = $('fView').value.trim() || 'Vista'; markDirty(); $('saveBox').hidden = !art; renderTabs(); });
 
 /* ===== mover y girar zonas sobre el piso ===== */
-let moveAll = true;
+let moveAll = true, zFine = false;
 function groupOf(z){ return z.grp && moveAll ? V.zones.filter(q => q.grp === z.grp) : [z]; }
 const _gd = new THREE.Vector3();
-function uvToGround(p){ uvToDir(p[0], p[1], _gd); const y = Math.min(_gd.y, -0.02); return [_gd.x * ALT / -y, _gd.z * ALT / -y]; }
-function groundToUV(g){ return dirToUV(new THREE.Vector3(g[0], -ALT, g[1]).normalize()); }
+/* hz: cuántos grados está el horizonte real por debajo del centro de la foto (fotos de dron que no quedaron niveladas) */
+const hzV = () => (+V.hz || 0) / 180;
+function uvToGround(p){ uvToDir(p[0], p[1] + hzV(), _gd); const y = Math.min(_gd.y, -0.02); return [_gd.x * ALT / -y, _gd.z * ALT / -y]; }
+function groundToUV(g){ const uv = dirToUV(new THREE.Vector3(g[0], -ALT, g[1]).normalize()); uv[1] = +(uv[1] - hzV()).toFixed(5); return uv; }
 function unitsPerM(){ return ALT / Math.max(0.5, +V.camH || 1.7); }
 function shiftGroup(zs, dx, dz){ zs.forEach(q => { q.pts = q.pts.map(p => { const g = uvToGround(p); return groundToUV([g[0] + dx, g[1] + dz]); }); }); }
 function afterMove(){ markDirty(); $('saveBox').hidden = !art; drawOverlay(); renderZPins(); renderHandles(); }
 function nudge(z, sx, sy){
   const v = viewDir(), f = new THREE.Vector2(v.x, v.z); if (f.lengthSq() < 1e-6) f.set(0, -1); f.normalize();
-  const r = new THREE.Vector2(-f.y, f.x), k = 0.5 * unitsPerM();
+  const r = new THREE.Vector2(-f.y, f.x), k = (zFine ? 0.05 : 0.5) * unitsPerM();
   shiftGroup(groupOf(z), (r.x * sx + f.x * sy) * k, (r.y * sx + f.y * sy) * k); afterMove();
+}
+function rotSnap(snap, deg){
+  const all = []; snap.forEach(o => o.pts.forEach(p => all.push(uvToGround(p))));
+  const cx = all.reduce((a, g) => a + g[0], 0) / all.length, cz = all.reduce((a, g) => a + g[1], 0) / all.length;
+  const a = deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+  snap.forEach(o => { o.q.pts = o.pts.map(p => { const g = uvToGround(p), x = g[0] - cx, y = g[1] - cz; return groundToUV([cx + x * c - y * s, cz + x * s + y * c]); }); });
+  afterMove();
 }
 function rotGroup(z, deg){
   const zs = groupOf(z), all = []; zs.forEach(q => q.pts.forEach(p => all.push(uvToGround(p))));
@@ -1318,7 +1421,7 @@ function resizeGroup(z, newL, newA){
     return groundToUV([S.cx + S.u[0] * a * sl + S.w[0] * b * sa, S.cz + S.u[1] * a * sl + S.w[1] * b * sa]); }); });
   afterMove(); renderZoneUI(true);
 }
-function hitGround(e){ pointerRay(e); const h = ray.intersectObject(pano)[0]; if (!h) return null; const d = h.point.clone().normalize(); if (d.y > -0.02) return null; return [d.x * ALT / -d.y, d.z * ALT / -d.y]; }
+function hitGround(e){ pointerRay(e); const h = ray.intersectObject(pano)[0]; if (!h) return null; const uv = dirToUV(h.point.clone().normalize()); const d = uvToDir(uv[0], uv[1] + hzV()); if (d.y > -0.02) return null; return [d.x * ALT / -d.y, d.z * ALT / -d.y]; }
 
 /* ===== esquinas editables de las zonas ===== */
 let vhEls = [], vhDrag = null, zonesDirty = false;
